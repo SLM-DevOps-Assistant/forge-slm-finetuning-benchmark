@@ -1,0 +1,64 @@
+# =============================================================================
+# Phase 1: Baseline Small Language Model (SLM) Benchmark Configuration
+# Project: Efficient SLMs for Intelligent Software Engineering, Testing & DevOps
+# =============================================================================
+
+experiment:
+  id: "phase1_baseline_slm_benchmark_v1"
+  title: "Zero-Shot Baseline Benchmark of Compact SLMs Across 6 SE Domains"
+  seed: 20261107
+  target_hardware: "Kaggle NVIDIA Tesla T4 (16 GB VRAM, Compute Capability 7.5)"
+  precision: "float16"
+  attention_backend: "sdpa"
+
+dataset:
+  benchmark_file: "data/benchmark/se_benchmark_v1.jsonl"
+  executable_file: "data/benchmark/se_executable_eval_v1.jsonl"
+  samples_per_task: 30
+  total_forge_samples: 180
+  max_prompt_tokens_filter: 1536
+  tasks:
+    - code-analysis
+    - code-review
+    - debugging
+    - devops
+    - documentation
+    - test-generation
+
+models:
+  - slug: "qwen2.5-coder-3b"
+    hf_id: "Qwen/Qwen2.5-Coder-3B-Instruct"
+    family: "Qwen2.5-Coder"
+    params_b: 3.09
+    role: "Primary fine-tuning candidate (code-specialized SLM)"
+    trust_remote_code: false
+
+  - slug: "phi-3.5-mini"
+    hf_id: "microsoft/Phi-3.5-mini-instruct"
+    family: "Microsoft Phi"
+    params_b: 3.82
+    role: "General & reasoning SLM baseline required by specification"
+    trust_remote_code: false
+
+  - slug: "deepseek-coder-1.3b"
+    hf_id: "deepseek-ai/deepseek-coder-1.3b-instruct"
+    family: "DeepSeek-Coder"
+    params_b: 1.35
+    role: "Ultra-compact coding SLM baseline (low-resource lower bound)"
+    trust_remote_code: false
+
+generation:
+  do_sample: false          # Greedy decoding (temperature=0) for 100% deterministic benchmarking
+  max_input_tokens: 2048
+  max_new_tokens_by_task:
+    code-analysis: 256
+    code-review: 256
+    debugging: 384
+    devops: 128
+    documentation: 224
+    test-generation: 512
+    executable-python: 384
+
+cost_reference:
+  # Cloud GPU reference pricing ($/hour for 1x NVIDIA T4 instance on AWS g4dn.xlarge / GCP)
+  gpu_hourly_usd: 0.35

@@ -1,0 +1,3 @@
+# Lightweight local dependencies (NO GPU or heavy ML packages required on local PC)
+pyyaml>=6.0
+pytest>=8.0.0

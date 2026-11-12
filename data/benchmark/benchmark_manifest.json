@@ -1,0 +1,61 @@
+{
+  "benchmark_version": "1.0.0",
+  "seed": 20261107,
+  "security_secret_scan": "PASSED (0 secrets detected)",
+  "forge_benchmark": {
+    "file": "se_benchmark_v1.jsonl",
+    "total_records": 180,
+    "samples_per_task": 30,
+    "sha256": "4d484eae809fef95048c944f2a3b0a3674e4860a6ad50207e053a33c5d48081b",
+    "tasks": {
+      "code-analysis": {
+        "count": 30,
+        "avg_prompt_chars": 2067.4,
+        "max_prompt_chars": 5189,
+        "avg_reference_chars": 229.9,
+        "vulnerable_count": 15,
+        "safe_count": 15
+      },
+      "code-review": {
+        "count": 30,
+        "avg_prompt_chars": 809.9,
+        "max_prompt_chars": 3454,
+        "avg_reference_chars": 183.3
+      },
+      "debugging": {
+        "count": 30,
+        "avg_prompt_chars": 2317.4,
+        "max_prompt_chars": 4270,
+        "avg_reference_chars": 1249.4
+      },
+      "devops": {
+        "count": 30,
+        "avg_prompt_chars": 56.4,
+        "max_prompt_chars": 132,
+        "avg_reference_chars": 49.4
+      },
+      "documentation": {
+        "count": 30,
+        "avg_prompt_chars": 540.0,
+        "max_prompt_chars": 1629,
+        "avg_reference_chars": 326.4
+      },
+      "test-generation": {
+        "count": 30,
+        "avg_prompt_chars": 2629.6,
+        "max_prompt_chars": 5049,
+        "avg_reference_chars": 1536.5
+      }
+    }
+  },
+  "executable_python_suite": {
+    "file": "se_executable_eval_v1.jsonl",
+    "total_records": 18,
+    "modes": {
+      "code_generation": 6,
+      "bug_fixing": 6,
+      "test_generation": 6
+    },
+    "sha256": "d725e1042420887aeeb88c10668ef92aa6c0e63bffd87a691c67a608259d32f6"
+  }
+}

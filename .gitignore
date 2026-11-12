@@ -1,0 +1,48 @@
+# =============================================================================
+# SLM Software Engineering Benchmark & Fine-Tuning Repository (.gitignore)
+# =============================================================================
+
+# --- Raw bulky dataset splits (excluded to respect GitHub 50MB/100MB limits) ---
+# Note: Curated dataset/*/train-v3.jsonl, dataset/*/manifest.json, and
+# deterministic benchmark suites in data/benchmark/ ARE tracked in Git.
+dataset/*/train.jsonl
+dataset/*/validation.jsonl
+dataset/*/test.jsonl
+
+# --- Large Model Weights & Checkpoints (stored on Hugging Face Hub / Ollama) ---
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+checkpoints/
+outputs/
+wandb/
+unsloth_compiled_cache/
+
+# --- Kaggle upload zip archives (regenerated deterministically via scripts/) ---
+# Wait: we keep se_slm_benchmark_bundle.zip tracked if < 2MB for immediate clone convenience,
+# only ignore large training archives (> 25MB):
+data/kaggle_upload/*train*.zip
+
+# --- Python / Bytecode / Virtual Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Jupyter Notebook Checkpoints ---
+.ipynb_checkpoints/
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+.env
