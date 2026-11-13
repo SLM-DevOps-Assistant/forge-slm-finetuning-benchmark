@@ -1,0 +1,11 @@
+{
+  "slug": "qwen2.5-coder-3b",
+  "hf_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "display_name": "Qwen2.5-Coder-3B-Instruct",
+  "exact_parameters": 3085938688,
+  "weights_vram_mb": 5885.96,
+  "peak_vram_mb": 6397.03,
+  "attention_backend": "sdpa",
+  "load_time_s": 53.95,
+  "eval_wall_time_min": 37.81
+}

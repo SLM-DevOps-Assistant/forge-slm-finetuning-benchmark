@@ -1,0 +1,11 @@
+{
+  "slug": "deepseek-coder-1.3b",
+  "hf_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
+  "display_name": "DeepSeek-Coder-1.3B-Instruct",
+  "exact_parameters": 1346471936,
+  "weights_vram_mb": 9865.45,
+  "peak_vram_mb": 3058.88,
+  "attention_backend": "sdpa",
+  "load_time_s": 23.67,
+  "eval_wall_time_min": 19.14
+}

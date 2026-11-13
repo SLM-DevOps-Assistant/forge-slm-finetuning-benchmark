@@ -1,0 +1,19 @@
+Task,Model,Task Score (%),ROUGE-L (%),Hallucination (%),Mean TTFT (ms),Mean Latency (s),Throughput (tok/s),Avg Out Tokens,Avg Energy (J)
+code-analysis,Qwen2.5-Coder-3B-Instruct,44.74,8.96,16.67,384.69,9.013,19.49,189.2,597.01
+code-analysis,Phi-3.5-Mini-Instruct (3.8B),44.76,9.03,30.0,507.04,11.248,20.12,224.0,740.95
+code-analysis,DeepSeek-Coder-1.3B-Instruct,32.23,8.9,36.67,160.6,5.235,42.82,224.0,344.84
+code-review,Qwen2.5-Coder-3B-Instruct,34.8,7.22,0.0,137.11,10.034,22.15,222.3,660.99
+code-review,Phi-3.5-Mini-Instruct (3.8B),34.59,8.53,6.67,204.06,11.2,20.0,224.0,738.97
+code-review,DeepSeek-Coder-1.3B-Instruct,36.76,9.16,0.0,55.2,5.055,44.08,222.8,334.25
+debugging,Qwen2.5-Coder-3B-Instruct,19.91,14.14,0.0,397.05,16.348,21.55,352.0,1074.86
+debugging,Phi-3.5-Mini-Instruct (3.8B),16.62,14.26,0.0,480.48,17.143,20.54,352.0,1132.71
+debugging,DeepSeek-Coder-1.3B-Instruct,27.61,14.49,0.0,162.63,7.142,43.06,307.5,471.03
+devops,Qwen2.5-Coder-3B-Instruct,49.14,29.44,3.33,52.95,4.316,22.31,96.3,285.34
+devops,Phi-3.5-Mini-Instruct (3.8B),48.48,28.96,16.67,62.58,5.72,19.63,112.0,376.18
+devops,DeepSeek-Coder-1.3B-Instruct,41.9,21.71,0.0,26.46,2.405,44.33,106.6,158.86
+documentation,Qwen2.5-Coder-3B-Instruct,29.72,11.58,10.0,89.78,8.747,21.97,192.0,576.12
+documentation,Phi-3.5-Mini-Instruct (3.8B),29.4,12.44,30.0,139.19,9.506,20.21,192.0,627.7
+documentation,DeepSeek-Coder-1.3B-Instruct,30.09,12.6,13.33,37.4,4.343,44.21,192.0,286.82
+test-generation,Qwen2.5-Coder-3B-Instruct,36.04,22.67,100.0,364.82,21.431,20.92,448.0,1408.18
+test-generation,Phi-3.5-Mini-Instruct (3.8B),42.06,24.29,100.0,475.13,21.505,20.86,448.0,1420.47
+test-generation,DeepSeek-Coder-1.3B-Instruct,51.91,25.51,63.33,158.75,9.976,43.63,435.3,657.66

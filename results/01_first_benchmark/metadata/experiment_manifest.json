@@ -1,0 +1,69 @@
+{
+  "experiment_id": "phase1_baseline_slm_benchmark_v1",
+  "started_at_utc": "2026-12-30T06:49:50.075914+00:00",
+  "completed_at_utc": "2026-12-30T08:31:31.967399+00:00",
+  "seed": 20261107,
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "gpu_total_vram_mb": 14911.7,
+    "compute_capability": "7.5",
+    "nvml_power_sensor_active": true
+  },
+  "software": {
+    "python": "3.13.16",
+    "pytorch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "transformers": "5.20.2",
+    "optional_packages": {
+      "radon": true,
+      "pynvml": true,
+      "psutil": true
+    }
+  },
+  "dataset": {
+    "forge_samples": 180,
+    "executable_samples": 18,
+    "forge_sha256": "4d484eae809fef95048c944f2a3b0a3674e4860a6ad50207e053a33c5d48081b",
+    "executable_sha256": "d725e1042420887aeeb88c10668ef92aa6c0e63bffd87a691c67a608259d32f6"
+  },
+  "models": {
+    "qwen2.5-coder-3b": {
+      "slug": "qwen2.5-coder-3b",
+      "hf_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+      "display_name": "Qwen2.5-Coder-3B-Instruct",
+      "exact_parameters": 3085938688,
+      "weights_vram_mb": 5885.96,
+      "peak_vram_mb": 6397.03,
+      "attention_backend": "sdpa",
+      "load_time_s": 53.95,
+      "eval_wall_time_min": 37.81
+    },
+    "phi-3.5-mini": {
+      "slug": "phi-3.5-mini",
+      "hf_id": "microsoft/Phi-3.5-mini-instruct",
+      "display_name": "Phi-3.5-Mini-Instruct (3.8B)",
+      "exact_parameters": 3821079552,
+      "weights_vram_mb": 13183.22,
+      "peak_vram_mb": 8242.09,
+      "attention_backend": "sdpa",
+      "load_time_s": 50.56,
+      "eval_wall_time_min": 42.59
+    },
+    "deepseek-coder-1.3b": {
+      "slug": "deepseek-coder-1.3b",
+      "hf_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "display_name": "DeepSeek-Coder-1.3B-Instruct",
+      "exact_parameters": 1346471936,
+      "weights_vram_mb": 9865.45,
+      "peak_vram_mb": 3058.88,
+      "attention_backend": "sdpa",
+      "load_time_s": 23.67,
+      "eval_wall_time_min": 19.14
+    }
+  },
+  "recommended_finetuning_candidate": {
+    "winner_by_composite_score": "Qwen2.5-Coder-3B-Instruct",
+    "composite_score_pct": 43.72,
+    "selected_phase2_target": "Qwen/Qwen2.5-Coder-3B-Instruct"
+  }
+}

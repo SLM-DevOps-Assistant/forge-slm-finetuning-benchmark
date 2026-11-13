@@ -1,0 +1,11 @@
+{
+  "slug": "phi-3.5-mini",
+  "hf_id": "microsoft/Phi-3.5-mini-instruct",
+  "display_name": "Phi-3.5-Mini-Instruct (3.8B)",
+  "exact_parameters": 3821079552,
+  "weights_vram_mb": 13183.22,
+  "peak_vram_mb": 8242.09,
+  "attention_backend": "sdpa",
+  "load_time_s": 50.56,
+  "eval_wall_time_min": 42.59
+}
