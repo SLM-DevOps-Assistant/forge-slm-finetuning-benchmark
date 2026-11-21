@@ -20,10 +20,11 @@ outputs/
 wandb/
 unsloth_compiled_cache/
 
-# --- Kaggle upload zip archives (regenerated deterministically via scripts/) ---
-# Wait: we keep se_slm_benchmark_bundle.zip tracked if < 2MB for immediate clone convenience,
-# only ignore large training archives (> 25MB):
+# --- Kaggle upload zip archives & derived balanced training cache ---
+# (Regenerated deterministically in <1s via scripts/build_finetuning_dataset.py)
 data/kaggle_upload/*train*.zip
+data/kaggle_upload/*finetuning*.zip
+data/finetuning/se_train_v3_balanced.jsonl
 
 # --- Python / Bytecode / Virtual Environments ---
 __pycache__/

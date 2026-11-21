@@ -1,0 +1,25 @@
+# =============================================================================
+# Ollama Local Deployment Modelfile — Forge Qwen2.5-Coder-3B (Fine-Tuned)
+# Usage:
+#   ollama create forge-se-3b -f Modelfile
+#   ollama run forge-se-3b
+# =============================================================================
+
+FROM ./forge-qwen2.5-coder-3b-q4_k_m.gguf
+
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range .Messages }}{{- if ne .Role "system" }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}{{- end }}<|im_start|>assistant
+"""
+
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 4096
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+
+SYSTEM """You are Forge, a concise software-engineering and DevOps assistant specialized in vulnerability analysis, code review, debugging, safe shell commands, documentation, and automated testing."""

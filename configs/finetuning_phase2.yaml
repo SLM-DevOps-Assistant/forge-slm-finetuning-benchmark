@@ -1,0 +1,66 @@
+# =============================================================================
+# Phase 2: Multi-Task QLoRA Fine-Tuning & GGUF Export Configuration
+# Target Model: Qwen/Qwen2.5-Coder-3B-Instruct (Phase 1 Winner — 43.72% Composite)
+# =============================================================================
+
+experiment:
+  id: "phase2_qwen25_coder_3b_qlora_v1"
+  title: "Multi-Task Parameter-Efficient Fine-Tuning (QLoRA) of Qwen2.5-Coder-3B-Instruct on Forge v3"
+  seed: 20261107
+  base_model: "Qwen/Qwen2.5-Coder-3B-Instruct"
+  output_model_name: "forge-qwen2.5-coder-3b"
+  target_hardware: "Kaggle NVIDIA Tesla T4 (15 GB VRAM, Turing sm_75)"
+
+data:
+  source_policy: "Strictly dataset/*/train-v3.jsonl only (zero raw 300k splits)"
+  train_file: "data/finetuning/se_train_v3_balanced.jsonl"
+  val_file: "data/finetuning/se_val_v3_stratified.jsonl"
+  zero_leakage_verified_against: "data/benchmark/se_benchmark_v1.jsonl"
+  task_sampling_quotas:
+    code-analysis: 1000     # Strictly 500 vulnerable (label=1) + 500 safe (label=0)
+    code-review: 1000
+    debugging: 874          # 2x temperature upsampling of all 437 train-v3 rows
+    devops: 1000
+    documentation: 1000
+    test-generation: 720    # 2x temperature upsampling of all 360 train-v3 rows
+  val_samples_per_task: 40  # 240 total stratified validation records
+
+peft_qlora:
+  quantization_cascade:
+    - "unsloth_4bit_nf4"
+    - "bitsandbytes_4bit_nf4_double_quant"
+    - "native_fp16_lora_sdpa"
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  max_seq_length: 1536
+  loss_masking: "assistant_responses_only (system & user prompt tokens masked with -100)"
+  length_bucketing: true
+  num_epochs: 1
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8   # Effective batch size = 16 (~350 optimizer steps)
+  learning_rate: 0.0002            # 2e-4
+  lr_scheduler: "cosine"
+  warmup_fraction: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  eval_every_steps: 50
+  log_every_steps: 10
+
+export:
+  save_peft_lora_adapter: true
+  gguf_primary_quant: "Q4_K_M"
+  gguf_fallback_quant: "Q8_0"
+  generate_ollama_modelfile: true

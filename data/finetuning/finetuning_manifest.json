@@ -1,0 +1,57 @@
+{
+  "dataset_version": "2.0.0-v3-balanced",
+  "seed": 20261107,
+  "source_policy": "100% dataset/*/train-v3.jsonl (training) & dataset/*/validation.jsonl (validation)",
+  "zero_benchmark_leakage_verified": true,
+  "benchmark_fingerprints_checked": 180,
+  "security_secret_scan": "PASSED (0 secrets detected)",
+  "train_split": {
+    "file": "se_train_v3_balanced.jsonl",
+    "total_records": 5594,
+    "sha256": "2d436808effe793cf7c48c5983593b8e80d03bd5ce04b53b5a9a0b8cf5d8d26c"
+  },
+  "validation_split": {
+    "file": "se_val_v3_stratified.jsonl",
+    "total_records": 240,
+    "sha256": "87782bc4fb2fb36209e57a98ca734fb311d430292bf1029c523d72d3c236cbf3"
+  },
+  "per_task_breakdown": {
+    "code-analysis": {
+      "raw_train_v3_available": 3634,
+      "balanced_train_selected": 1000,
+      "validation_selected": 40,
+      "avg_assistant_chars": 256.4,
+      "train_vulnerable_pct": 50.0
+    },
+    "code-review": {
+      "raw_train_v3_available": 6000,
+      "balanced_train_selected": 1000,
+      "validation_selected": 40,
+      "avg_assistant_chars": 146.8
+    },
+    "debugging": {
+      "raw_train_v3_available": 437,
+      "balanced_train_selected": 874,
+      "validation_selected": 40,
+      "avg_assistant_chars": 1289.3
+    },
+    "devops": {
+      "raw_train_v3_available": 6000,
+      "balanced_train_selected": 1000,
+      "validation_selected": 40,
+      "avg_assistant_chars": 54.7
+    },
+    "documentation": {
+      "raw_train_v3_available": 4701,
+      "balanced_train_selected": 1000,
+      "validation_selected": 40,
+      "avg_assistant_chars": 255.7
+    },
+    "test-generation": {
+      "raw_train_v3_available": 360,
+      "balanced_train_selected": 720,
+      "validation_selected": 40,
+      "avg_assistant_chars": 1460.3
+    }
+  }
+}

@@ -18,10 +18,10 @@ Our research methodology follows a strict, reproducible **4-Stage ML Engineering
 
 | Stage | Status | Execution Environment | Objective & Artifacts |
 | :--- | :---: | :--- | :--- |
-| **Phase 1 — First SLM Benchmark** | **Ready** | Kaggle `GPU T4 x2` (FP16, SDPA) | Zero-shot evaluation of **Qwen2.5-Coder-3B-Instruct**, **Phi-3.5-mini-instruct (3.8B)**, and **DeepSeek-Coder-1.3B-Instruct** across all 16 quality, security, latency, memory & energy metrics. |
-| **Phase 2 — QLoRA Fine-Tuning** | Planned | Kaggle `GPU T4 x2` (Unsloth 4-bit) | Multi-task PEFT specialization on curated `train-v3.jsonl` splits + GGUF `Q4_K_M` export. |
+| **Phase 1 — First SLM Benchmark** | **Completed** | Kaggle `Tesla T4` (`FP16`, `SDPA`) | **Winner: `Qwen2.5-Coder-3B-Instruct` (`43.72%` Composite, `63.17%` Unit-Test Pass, `6.40 GB` Peak VRAM)**. Full artifacts in [`results/01_first_benchmark/`](results/01_first_benchmark/REPORT_FIRST_BENCHMARK.md). |
+| **Phase 2 — QLoRA Fine-Tuning** | **Ready** | Kaggle `GPU T4 x2` (`QLoRA r=16`) | Multi-task PEFT specialization on balanced `train-v3.jsonl` (`5,594` rows) + LoRA adapter & standalone Ollama GGUF (`Q4_K_M`) export via [`notebooks/02_qlora_finetuning_qwen3b.ipynb`](notebooks/02_qlora_finetuning_qwen3b.ipynb). |
 | **Phase 3 — Post-FT & Ablations** | Planned | Kaggle `GPU T4 x2` | `Base vs Fine-Tuned`, `FP16 vs INT8 vs INT4`, `Standard vs Optimized Prompt`, `Full vs Reduced Context`. |
-| **Phase 4 — Local Deployment** | Planned | Local **Ollama** (`Q4_K_M`) | Low-latency OpenAI-compatible serving for the 6-agent LangGraph & FastAPI platform. |
+| **Phase 4 — Local Deployment** | Ready (`Modelfile`) | Local **Ollama** (`Q4_K_M`) | Low-latency OpenAI-compatible serving via [`deployment/Modelfile`](deployment/Modelfile) for LangGraph & FastAPI. |
 
 ---
 
@@ -73,14 +73,31 @@ Our research methodology follows a strict, reproducible **4-Stage ML Engineering
    - **Input**: Click **+ Add Input** and attach your **`se-slm-benchmark-v1`** dataset *(the notebook automatically discovers its path under `/kaggle/input/`)*.
 3. Click **Save Version $\rightarrow$ Save & Run All (Commit)** (or **Run All** interactively). Runtime is **~25–32 minutes** for all 3 models.
 
-### Step 3 — Download & Commit Results
-1. When finished, open the **Output** tab of your Kaggle notebook and download **`first_benchmark_results.zip`** (1 click).
-2. Extract its contents into **`results/01_first_benchmark/`**.
-3. Commit the tables, 300-DPI charts, and auto-generated `REPORT_FIRST_BENCHMARK.md` to Git!
+### Step 3 — Download & Commit Results (Done)
+Extracted and committed inside **`results/01_first_benchmark/`** — see [`REPORT_FIRST_BENCHMARK.md`](results/01_first_benchmark/REPORT_FIRST_BENCHMARK.md).
 
 ---
 
-## 4. Local Engineering Verification
+## 4. Running Phase 2 (Multi-Task QLoRA Fine-Tuning & Ollama GGUF Export on Kaggle)
+
+### Step 1 — Upload the `train-v3` Fine-Tuning Bundle to Kaggle Datasets (~5 seconds)
+1. Open [Kaggle Datasets](https://www.kaggle.com/datasets) $\rightarrow$ **+ New Dataset**.
+2. Drag and drop **`data/kaggle_upload/se_slm_finetuning_v3_bundle.zip`** (`2.76 MB`, containing `se_train_v3_balanced.jsonl` [`5,594` samples], `se_val_v3_stratified.jsonl` [`240` samples], and `finetuning_manifest.json` with cryptographic 0% benchmark leakage proof).
+3. Title it **`se-slm-finetuning-v3`** (Private) and click **Create**.
+
+### Step 2 — Run `notebooks/02_qlora_finetuning_qwen3b.ipynb` on Kaggle
+1. Import **`notebooks/02_qlora_finetuning_qwen3b.ipynb`** into a new Kaggle Notebook.
+2. Right sidebar: **Accelerator = `GPU T4 x2`**, **Internet = `ON`**, **+ Add Input = `se-slm-finetuning-v3`**.
+3. Click **Save Version $\rightarrow$ Save & Run All (Commit)** (~50–65 minutes).
+
+### Step 3 — Download Phase 2 Outputs
+From Kaggle's **Output** tab (`/kaggle/working/`), download:
+1. **`phase2_finetuning_results.zip`** (~115 MB) $\rightarrow$ extract into **`results/02_qlora_finetuning/`** (contains `lora_adapter/` for Phase 3 Post-Benchmark & Ablations, 4 tables, 4 `300-DPI` figures, and `REPORT_PHASE2_FINETUNING.md`).
+2. **`forge-qwen2.5-coder-3b-q4_k_m.gguf`** (~1.93 GB) $\rightarrow$ place inside **`deployment/`** and run `ollama create forge-se-3b -f Modelfile`!
+
+---
+
+## 5. Local Engineering Verification
 
 Run the local verification suite (executes in < 2 seconds on any laptop without GPU):
 
