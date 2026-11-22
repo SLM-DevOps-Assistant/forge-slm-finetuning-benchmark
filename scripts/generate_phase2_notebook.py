@@ -64,7 +64,7 @@ def build_phase2_notebook() -> Dict[str, Any]:
 
 **Project**: *Efficient Small Language Models for Intelligent Software Engineering, Testing and DevOps*  
 **Stage**: `Phase 2 / 4` — Domain Specialization of Phase 1 Winner (`Qwen/Qwen2.5-Coder-3B-Instruct`, `43.72%` Baseline Composite Score)  
-**Training Corpus**: Exclusively curated `train-v3.jsonl` splits (`5,594` temperature-balanced multi-task samples + `240` disjoint stratified validation samples, `0%` overlap with Phase 1 benchmark test set)  
+**Training Corpus**: Exclusively curated `train-v3.jsonl` splits (`~14,728` temperature-balanced multi-task samples preserving 100% of all `PrimeVul` vulnerable functions + `240` disjoint stratified validation samples, `0%` overlap with Phase 1 benchmark test set)  
 **Target Hardware**: Kaggle `GPU T4 x2` (pinned to `cuda:0` — single NVIDIA Tesla T4, Turing `sm_75`, FP16 Tensor Cores)
 
 ---
@@ -712,8 +712,8 @@ LEARNING_RATE = 2e-4
 WEIGHT_DECAY = 0.01
 WARMUP_FRACTION = 0.05
 MAX_GRAD_NORM = 1.0
-LOG_EVERY_STEPS = 10
-EVAL_EVERY_STEPS = 50
+LOG_EVERY_STEPS = 20
+EVAL_EVERY_STEPS = 100
 
 # Step 0: Measure Base Pre-Fine-Tuning Perplexity across all 6 Forge tasks
 print("Evaluating Step 0 (Pre-Fine-Tuning Base Model) Validation Loss & Perplexity...")

@@ -19,7 +19,7 @@ Our research methodology follows a strict, reproducible **4-Stage ML Engineering
 | Stage | Status | Execution Environment | Objective & Artifacts |
 | :--- | :---: | :--- | :--- |
 | **Phase 1 — First SLM Benchmark** | **Completed** | Kaggle `Tesla T4` (`FP16`, `SDPA`) | **Winner: `Qwen2.5-Coder-3B-Instruct` (`43.72%` Composite, `63.17%` Unit-Test Pass, `6.40 GB` Peak VRAM)**. Full artifacts in [`results/01_first_benchmark/`](results/01_first_benchmark/REPORT_FIRST_BENCHMARK.md). |
-| **Phase 2 — QLoRA Fine-Tuning** | **Ready** | Kaggle `GPU T4 x2` (`QLoRA r=16`) | Multi-task PEFT specialization on balanced `train-v3.jsonl` (`5,594` rows) + LoRA adapter & standalone Ollama GGUF (`Q4_K_M`) export via [`notebooks/02_qlora_finetuning_qwen3b.ipynb`](notebooks/02_qlora_finetuning_qwen3b.ipynb). |
+| **Phase 2 — QLoRA Fine-Tuning** | **Ready** | Kaggle `GPU T4 x2` (`QLoRA r=16`) | Multi-task PEFT specialization on balanced `train-v3.jsonl` (`14,728` rows, 100% `PrimeVul` vulnerable CWEs retained) + LoRA adapter & standalone Ollama GGUF (`Q4_K_M`) export via [`notebooks/02_qlora_finetuning_qwen3b.ipynb`](notebooks/02_qlora_finetuning_qwen3b.ipynb). |
 | **Phase 3 — Post-FT & Ablations** | Planned | Kaggle `GPU T4 x2` | `Base vs Fine-Tuned`, `FP16 vs INT8 vs INT4`, `Standard vs Optimized Prompt`, `Full vs Reduced Context`. |
 | **Phase 4 — Local Deployment** | Ready (`Modelfile`) | Local **Ollama** (`Q4_K_M`) | Low-latency OpenAI-compatible serving via [`deployment/Modelfile`](deployment/Modelfile) for LangGraph & FastAPI. |
 
@@ -82,13 +82,13 @@ Extracted and committed inside **`results/01_first_benchmark/`** — see [`REPOR
 
 ### Step 1 — Upload the `train-v3` Fine-Tuning Bundle to Kaggle Datasets (~5 seconds)
 1. Open [Kaggle Datasets](https://www.kaggle.com/datasets) $\rightarrow$ **+ New Dataset**.
-2. Drag and drop **`data/kaggle_upload/se_slm_finetuning_v3_bundle.zip`** (`2.76 MB`, containing `se_train_v3_balanced.jsonl` [`5,594` samples], `se_val_v3_stratified.jsonl` [`240` samples], and `finetuning_manifest.json` with cryptographic 0% benchmark leakage proof).
+2. Drag and drop **`data/kaggle_upload/se_slm_finetuning_v3_bundle.zip`** (containing `se_train_v3_balanced.jsonl` [`14,728` balanced samples], `se_val_v3_stratified.jsonl` [`240` samples], and `finetuning_manifest.json` with cryptographic 0% benchmark leakage proof).
 3. Title it **`se-slm-finetuning-v3`** (Private) and click **Create**.
 
 ### Step 2 — Run `notebooks/02_qlora_finetuning_qwen3b.ipynb` on Kaggle
 1. Import **`notebooks/02_qlora_finetuning_qwen3b.ipynb`** into a new Kaggle Notebook.
 2. Right sidebar: **Accelerator = `GPU T4 x2`**, **Internet = `ON`**, **+ Add Input = `se-slm-finetuning-v3`**.
-3. Click **Save Version $\rightarrow$ Save & Run All (Commit)** (~50–65 minutes).
+3. Click **Save Version $\rightarrow$ Save & Run All (Commit)** (~1h50–2h15).
 
 ### Step 3 — Download Phase 2 Outputs
 From Kaggle's **Output** tab (`/kaggle/working/`), download:

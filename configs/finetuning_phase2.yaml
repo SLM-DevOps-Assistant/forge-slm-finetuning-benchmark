@@ -17,12 +17,12 @@ data:
   val_file: "data/finetuning/se_val_v3_stratified.jsonl"
   zero_leakage_verified_against: "data/benchmark/se_benchmark_v1.jsonl"
   task_sampling_quotas:
-    code-analysis: 1000     # Strictly 500 vulnerable (label=1) + 500 safe (label=0)
-    code-review: 1000
-    debugging: 874          # 2x temperature upsampling of all 437 train-v3 rows
-    devops: 1000
-    documentation: 1000
-    test-generation: 720    # 2x temperature upsampling of all 360 train-v3 rows
+    code-analysis: 2540     # 100% of all 1,270 vulnerable (label=1) + 1,270 safe (label=0)
+    code-review: 3000
+    debugging: 1748         # 4x temperature upsampling of all 437 train-v3 rows
+    devops: 3000
+    documentation: 3000
+    test-generation: 1440   # 4x temperature upsampling of all 360 train-v3 rows
   val_samples_per_task: 40  # 240 total stratified validation records
 
 peft_qlora:
@@ -56,8 +56,8 @@ training:
   warmup_fraction: 0.05
   weight_decay: 0.01
   max_grad_norm: 1.0
-  eval_every_steps: 50
-  log_every_steps: 10
+  eval_every_steps: 100
+  log_every_steps: 20
 
 export:
   save_peft_lora_adapter: true

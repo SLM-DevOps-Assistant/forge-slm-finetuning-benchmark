@@ -36,13 +36,13 @@ class TestPhase2FinetuningPipeline(unittest.TestCase):
         tr_rows = [json.loads(l) for l in tr_p.read_text(encoding="utf-8").splitlines() if l.strip()]
         val_rows = [json.loads(l) for l in val_p.read_text(encoding="utf-8").splitlines() if l.strip()]
 
-        self.assertEqual(len(tr_rows), 5594)
+        self.assertEqual(len(tr_rows), 14728)
         self.assertEqual(len(val_rows), 240)
 
         ca_tr = [r for r in tr_rows if r["task"] == "code-analysis"]
-        self.assertEqual(len(ca_tr), 1000)
+        self.assertEqual(len(ca_tr), 2540)
         ca_vuln = sum(1 for r in ca_tr if r["label"] == 1)
-        self.assertEqual(ca_vuln, 500, "code-analysis training split must be 50/50 balanced")
+        self.assertEqual(ca_vuln, 1270, "code-analysis training split must be 50/50 balanced (1270/1270)")
 
     def test_02_zero_leakage_against_phase1_benchmark(self) -> None:
         bench_p = REPO_ROOT / "data" / "benchmark" / "se_benchmark_v1.jsonl"

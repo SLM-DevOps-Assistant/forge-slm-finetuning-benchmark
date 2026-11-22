@@ -27,15 +27,15 @@ from typing import Any, Dict, List, Set
 
 SEED = 20261107
 VAL_PER_TASK = 40
-MAX_TOTAL_CHARS = 6800
+MAX_TOTAL_CHARS = 8000
 
 TASK_QUOTAS: Dict[str, int] = {
-    "code-analysis": 1000,   # 500 vulnerable + 500 safe
-    "code-review": 1000,
-    "debugging": 874,        # 2x temperature upsampling of 437 train-v3 rows
-    "devops": 1000,
-    "documentation": 1000,
-    "test-generation": 720,  # 2x temperature upsampling of 360 train-v3 rows
+    "code-analysis": 2540,   # 100% of all 1,270 vulnerable + 1,270 safe (exact 50/50)
+    "code-review": 3000,
+    "debugging": 1748,       # 4x temperature upsampling of all 437 train-v3 rows
+    "devops": 3000,
+    "documentation": 3000,
+    "test-generation": 1440, # 4x temperature upsampling of all 360 train-v3 rows
 }
 
 SECRET_PATTERNS = [
