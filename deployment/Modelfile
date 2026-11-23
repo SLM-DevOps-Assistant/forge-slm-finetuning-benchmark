@@ -1,11 +1,14 @@
 # =============================================================================
-# Ollama Local Deployment Modelfile — Forge Qwen2.5-Coder-3B (Fine-Tuned)
-# Usage:
+# Ollama Local Deployment Modelfile — Forge Qwen2.5-Coder-3B (QLoRA Fine-Tuned)
+# Quantization: Q8_0 (8-bit near-lossless GGUF, 3.06 GB)
+#
+# Quick Start (from repository root):
+#   cd deployment
 #   ollama create forge-se-3b -f Modelfile
 #   ollama run forge-se-3b
 # =============================================================================
 
-FROM ./forge-qwen2.5-coder-3b-q4_k_m.gguf
+FROM ./forge-qwen2.5-coder-3b-q8_0.gguf
 
 TEMPLATE """{{- if .System }}<|im_start|>system
 {{ .System }}<|im_end|>

@@ -15,6 +15,7 @@ dataset/*/test.jsonl
 *.safetensors
 *.pt
 *.pth
+results/*/lora_adapter/tokenizer.json
 checkpoints/
 outputs/
 wandb/

@@ -1,0 +1,123 @@
+{
+  "experiment_id": "phase2_qwen25_coder_3b_qlora_v1",
+  "started_at_utc": "2026-12-30T19:49:35.618669+00:00",
+  "completed_at_utc": "2026-12-30T23:50:39.428175+00:00",
+  "seed": 20261107,
+  "base_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "active_peft_backend": "bitsandbytes_4bit_nf4_qlora_sdpa",
+  "lora_hyperparameters": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "total_parameters": 1728606208,
+    "trainable_parameters": 29933568,
+    "trainable_pct": 1.7317
+  },
+  "training_regime": {
+    "train_samples": 14728,
+    "val_samples": 240,
+    "max_seq_length": 1536,
+    "micro_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 16,
+    "total_optimizer_steps": 921,
+    "best_checkpoint_step": 200,
+    "learning_rate": 0.0002,
+    "supervised_tokens_processed": 1558508
+  },
+  "validation_results": {
+    "pre_ft_loss": 1.3008,
+    "post_ft_loss": 0.9759,
+    "pre_ft_perplexity": 3.6724,
+    "post_ft_perplexity": 2.6535,
+    "perplexity_reduction_pct": 27.74,
+    "per_task_pre_ft": {
+      "code-analysis": {
+        "loss": 3.3138,
+        "perplexity": 27.4882,
+        "tokens": 2248
+      },
+      "code-review": {
+        "loss": 2.3593,
+        "perplexity": 10.5839,
+        "tokens": 1559
+      },
+      "debugging": {
+        "loss": 1.0509,
+        "perplexity": 2.8603,
+        "tokens": 13015
+      },
+      "devops": {
+        "loss": 1.7225,
+        "perplexity": 5.5983,
+        "tokens": 756
+      },
+      "documentation": {
+        "loss": 2.9458,
+        "perplexity": 19.0255,
+        "tokens": 2066
+      },
+      "test-generation": {
+        "loss": 0.9248,
+        "perplexity": 2.5213,
+        "tokens": 17656
+      }
+    },
+    "per_task_post_ft": {
+      "code-analysis": {
+        "loss": 1.0648,
+        "perplexity": 2.9001,
+        "tokens": 2248
+      },
+      "code-review": {
+        "loss": 1.8866,
+        "perplexity": 6.5966,
+        "tokens": 1559
+      },
+      "debugging": {
+        "loss": 0.8564,
+        "perplexity": 2.3547,
+        "tokens": 13015
+      },
+      "devops": {
+        "loss": 1.1739,
+        "perplexity": 3.2347,
+        "tokens": 756
+      },
+      "documentation": {
+        "loss": 2.0841,
+        "perplexity": 8.0376,
+        "tokens": 2066
+      },
+      "test-generation": {
+        "loss": 0.8341,
+        "perplexity": 2.3027,
+        "tokens": 17656
+      }
+    }
+  },
+  "hardware_telemetry": {
+    "gpu_name": "Tesla T4",
+    "peak_training_vram_mb": 14415.7,
+    "full_ft_estimated_vram_mb": 29576.4,
+    "training_wall_time_min": 216.19,
+    "total_gpu_energy_joules": 947259.02,
+    "total_gpu_energy_wh": 263.1275,
+    "estimated_cloud_cost_usd": 1.2611
+  },
+  "exports": {
+    "peft_lora_adapter_dir": "lora_adapter/",
+    "gguf_file": "forge-qwen2.5-coder-3b-q8_0.gguf",
+    "gguf_quantization": "Q8_0",
+    "gguf_size_mb": 3133.27
+  }
+}

@@ -1,0 +1,3 @@
+| Base Model | PEFT Backend | LoRA Rank (r / alpha) | Trainable Params | Train / Val Samples | Optimizer Steps | Base Val Loss -> Best Val Loss | Base PPL -> Post-FT PPL | Peak Training VRAM (MB) | VRAM Savings vs Full FT (%) | Training Time (min) | Total GPU Energy (Wh) | Cloud GPU Cost ($) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen/Qwen2.5-Coder-3B-Instruct | bitsandbytes_4bit_nf4_qlora_sdpa | 16 / 32 | 29,933,568 (1.73%) | 14728 / 240 | 921 | 1.3008 -> 0.9759 | 3.672 -> 2.654 (-27.7%) | 14415.7000 | 51.2600 | 216.1900 | 263.1280 | 1.2611 |

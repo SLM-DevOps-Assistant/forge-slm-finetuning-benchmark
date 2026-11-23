@@ -1,0 +1,7 @@
+Task,Pre-FT Val Loss,Post-FT Val Loss,Pre-FT Perplexity,Post-FT Perplexity,Perplexity Reduction (%)
+code-analysis,3.3138,1.0648,27.488,2.9,89.45
+code-review,2.3593,1.8866,10.584,6.597,37.67
+debugging,1.0509,0.8564,2.86,2.355,17.68
+devops,1.7225,1.1739,5.598,3.235,42.22
+documentation,2.9458,2.0841,19.026,8.038,57.75
+test-generation,0.9248,0.8341,2.521,2.303,8.67

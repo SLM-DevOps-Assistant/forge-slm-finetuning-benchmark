@@ -1,33 +1,52 @@
-# Local Ollama Deployment Guide (`deployment/`)
+# Local Ollama & Hugging Face Hub Deployment Guide (`deployment/`)
 
-Ce guide explique comment exécuter votre modèle fine-tuné **`Forge-Qwen2.5-Coder-3B`** localement via **Ollama** et comment vos 3 coéquipiers (**LangGraph** + **FastAPI**) s'y connectent.
+Ce guide couvre la validation locale de votre modèle fine-tuné **`forge-qwen2.5-coder-3b-q8_0.gguf`** (`3,06 Go`, quantification `Q8_0` 8-bit quasi sans perte issue du meilleur checkpoint `Step 200`, `Eval Loss = 0.9759`), sa publication sur **Hugging Face Hub**, et son intégration dans **LangGraph / FastAPI**.
 
 ---
 
-## 1. Création du modèle dans Ollama (1 seule fois)
+## 1. Validation Locale Rapide avec Ollama (`smoke test` — 60 secondes)
 
-Placez le fichier `.gguf` téléchargé depuis Kaggle (`forge-qwen2.5-coder-3b-q4_k_m.gguf`, ~1,93 Go) dans ce dossier `deployment/` à côté du [`Modelfile`](./Modelfile), puis exécutez :
+Depuis la racine du dépôt :
 
-```bash
-cd deployment
+```powershell
+# 1. Enregistrer le modèle fine-tuné dans votre instance Ollama locale
+Push-Location deployment
 ollama create forge-se-3b -f Modelfile
+Pop-Location
+
+# 2. Exécuter le smoke test automatisé sur les 6 rôles d'agents Forge
+python scripts/smoke_test_ollama.py --model forge-se-3b
 ```
 
-*(Note : Si le fichier exporté utilise la quantification `q8_0`, remplacez la première ligne du `Modelfile` par `FROM ./forge-qwen2.5-coder-3b-q8_0.gguf`).*
+Vous pouvez aussi discuter interactivement avec le modèle :
+```powershell
+ollama run forge-se-3b "Translate into a safe bash command: list all listening TCP ports with process names"
+```
 
 ---
 
-## 2. Test rapide en ligne de commande
+## 2. Publication sur Hugging Face Hub (Partage instantané avec l'équipe)
 
-```bash
-ollama run forge-se-3b "Convert a PICT file to a PPM image in bash"
+Une fois le smoke test local validé, publiez l'adaptateur PEFT LoRA (`114 Mo`) et le modèle GGUF (`3,06 Go`) sur Hugging Face Hub :
+
+```powershell
+# Connexion (avec un token Hugging Face ayant la permission 'Write')
+huggingface-cli login
+
+# Publication de l'adaptateur LoRA + GGUF + Model Card officielle
+python scripts/publish_to_huggingface.py --repo-id <VOTRE_ORG_OU_USER>/forge-qwen2.5-coder-3b
 ```
+
+> **Avantage majeur pour vos 3 coéquipiers (LangGraph / FastAPI)** : Dès que le fichier `.gguf` est sur Hugging Face Hub, vos collègues peuvent le lancer directement dans Ollama **en une seule commande sans téléchargement manuel** :
+> ```bash
+> ollama run hf.co/<VOTRE_ORG_OU_USER>/forge-qwen2.5-coder-3b:Q8_0
+> ```
 
 ---
 
-## 3. Intégration Python avec LangGraph / FastAPI (API Compatible OpenAI)
+## 3. Intégration Python avec LangGraph & FastAPI (API Compatible OpenAI)
 
-Ollama expose nativement un serveur HTTP sur `http://localhost:11434/v1`. Vos collègues utilisent les **6 System Prompts exacts de Forge** correspondant aux 6 agents LangGraph :
+Ollama sert automatiquement une API REST compatible OpenAI sur `http://localhost:11434/v1` :
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -39,6 +58,7 @@ llm = ChatOpenAI(
     temperature=0.1,
 )
 
+# Prompts système officiels appris durant le Fine-Tuning QLoRA (Forge v3)
 FORGE_AGENT_PROMPTS = {
     "code-analysis": "You are Forge, a concise code-analysis assistant. Judge whether the function has a security vulnerability; if so, name the weakness and advise a safe fix, else say none.",
     "code-review": "You are Forge, a concise code reviewer. Review the change for bugs, regressions, security risks, and missing tests. Prioritise actionable findings over style.",
