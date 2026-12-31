@@ -1,0 +1,6 @@
+Configuration,Throughput (tok/s),Mean TTFT (ms),Mean Latency (s),Peak VRAM (MB)
+FP16 + SDPA + KV Cache OFF (Batch=1),4.42,392.58,18.252,6252.8
+FP16 + Eager Attention + KV Cache ON (Batch=1),20.94,255.56,1.376,12084.5
+FP16 + SDPA + KV Cache ON (Batch=1),19.59,301.2,1.507,6263.6
+FP16 + SDPA + KV Cache ON (Batch=4),36.23,-,0.809,6367.2
+FP16 + SDPA + KV Cache ON (Batch=8),33.95,-,0.863,6839.4

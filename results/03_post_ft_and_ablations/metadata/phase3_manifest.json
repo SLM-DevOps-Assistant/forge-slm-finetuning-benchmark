@@ -1,0 +1,82 @@
+{
+  "experiment_id": "phase3_post_ft_benchmark_and_ablations_v1",
+  "started_at_utc": "2026-12-31T01:41:44.478838+00:00",
+  "completed_at_utc": "2026-12-31T02:59:24.378772+00:00",
+  "seed": 20261107,
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "total_vram_mb": 14911.7,
+    "compute_capability": "7.5"
+  },
+  "software": {
+    "python": "3.13.16",
+    "pytorch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "finetuned_overall_summary": {
+    "Model": "Forge-Qwen2.5-Coder-3B (QLoRA Fine-Tuned)",
+    "Params (B)": 3.09,
+    "Composite Score (%)": 41.29,
+    "Forge 6-Task Score (%)": 50.31,
+    "Exec pass@1 (%)": 22.22,
+    "Unit-Test Pass (%)": 43.8,
+    "Line Coverage (%)": 58.29,
+    "Vuln Detection F1 (%)": 12.5,
+    "CWE Match (%)": 0.0,
+    "Compile/Syntax OK (%)": 79.49,
+    "Maintainability Idx": 82.12,
+    "Safe Code Rate (%)": 100.0,
+    "Hallucination Rate (%)": 6.67,
+    "TTFT (ms)": 209.85,
+    "Latency (s)": 4.97,
+    "Throughput (tok/s)": 21.24,
+    "Weights VRAM (MB)": 5886.0,
+    "Peak VRAM (MB)": 6397.0,
+    "Avg In/Out Tokens": "385 / 110",
+    "Energy/Task (J)": 328.1,
+    "Cost / 1k Tasks ($)": 0.4832
+  },
+  "systems_microbench": {
+    "sdpa_kv_on": {
+      "mean_tps": 19.59,
+      "mean_ttft_ms": 301.2,
+      "mean_latency_s": 1.507,
+      "peak_vram_mb": 6263.6
+    },
+    "sdpa_kv_off": {
+      "mean_tps": 4.42,
+      "mean_ttft_ms": 392.58,
+      "mean_latency_s": 18.252,
+      "peak_vram_mb": 6252.8
+    },
+    "eager_kv_on": {
+      "mean_tps": 20.94,
+      "mean_ttft_ms": 255.56,
+      "mean_latency_s": 1.376,
+      "peak_vram_mb": 12084.5
+    },
+    "batch_scaling": {
+      "1": {
+        "batch_size": 1,
+        "total_tokens": 469,
+        "wall_time_s": 23.559,
+        "system_throughput_tok_s": 19.91,
+        "peak_vram_mb": 6129.6
+      },
+      "4": {
+        "batch_size": 4,
+        "total_tokens": 469,
+        "wall_time_s": 12.945,
+        "system_throughput_tok_s": 36.23,
+        "peak_vram_mb": 6367.2
+      },
+      "8": {
+        "batch_size": 8,
+        "total_tokens": 469,
+        "wall_time_s": 13.814,
+        "system_throughput_tok_s": 33.95,
+        "peak_vram_mb": 6839.4
+      }
+    }
+  }
+}

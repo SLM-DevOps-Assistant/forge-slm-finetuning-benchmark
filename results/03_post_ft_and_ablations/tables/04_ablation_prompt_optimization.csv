@@ -1,0 +1,4 @@
+Prompting Strategy,Forge 6-Task Score (%),Avg Input Tokens,Avg Output Tokens,Avg Total Tokens,Total Token Savings (%),Mean Latency (s),Energy/Task (J),Cost / 1k Tasks ($)
+Standard Verbose Prompt,48.94,396.1,136.1,532.2,-0.0,8.469,541.26,0.8233
+Forge Domain-Aligned Prompt,48.94,378.2,119.4,497.6,6.5,7.596,474.04,0.7385
+Token-Optimized Compact Prompt,48.84,375.1,83.4,458.5,13.85,5.269,332.54,0.5123

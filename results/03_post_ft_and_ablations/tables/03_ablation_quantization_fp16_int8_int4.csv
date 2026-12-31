@@ -1,0 +1,4 @@
+Precision,Backend,Weights VRAM (MB),Peak VRAM (MB),VRAM Savings (%),Composite Score (%),Forge 6-Task (%),Exec pass@1 (%),Vuln F1 (%),TTFT (ms),Latency (s),Throughput (tok/s),Energy/Task (J)
+FP16,FP16 (sdpa),5886.0,6263.6,0.0,44.36,50.89,22.22,33.33,170.54,5.552,21.59,366.82
+INT8,BitsAndBytes FP4 (INT8-fallback),13863.6,14232.1,-135.54,18.17,23.37,11.11,0.0,223.49,4.276,11.97,265.95
+INT4,BitsAndBytes INT4 NF4 Double-Quant (sdpa),13740.6,14109.1,-133.45,45.31,48.94,22.22,44.44,221.45,8.191,15.3,494.15

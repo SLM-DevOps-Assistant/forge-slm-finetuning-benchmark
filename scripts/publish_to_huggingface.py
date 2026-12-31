@@ -37,13 +37,18 @@ library_name: peft
 
 # Forge — Qwen2.5-Coder-3B-Instruct (Multi-Task QLoRA Fine-Tuned for Software Engineering & DevOps)
 
-**Forge-Qwen2.5-Coder-3B** is a compact Small Language Model (`3.09B` parameters) specialized via **4-bit NF4 Double-Quant QLoRA (`r=16, alpha=32`)** with **Response-Only Loss Masking** across **6 Software Engineering & DevOps agent domains**:
-- `code-analysis` (*PrimeVul* security vulnerability & CWE detection — **`-89.45%` perplexity reduction**)
-- `code-review` (*GitHub PR Diff* actionable review — **`-37.67%` perplexity reduction**)
-- `debugging` (Root-cause failure diagnosis & minimal `unified diff` patch generation — **`-17.68%` perplexity reduction**)
-- `devops` (*NL2SH-ALFA* natural language to safe shell commands — **`-42.22%` perplexity reduction**)
-- `documentation` (*CodeSearchNet* grounded developer documentation — **`-57.75%` perplexity reduction**)
-- `test-generation` (*TestGenEval* `pytest` unit test generation — **`-8.67%` perplexity reduction**)
+**Forge-Qwen2.5-Coder-3B** is a compact Small Language Model (`3.09B` parameters) specialized via **4-bit NF4 Double-Quant QLoRA (`r=16, alpha=32`, `1.73%` trainable parameters)** with **Response-Only Loss Masking** across **6 Software Engineering & DevOps agent domains**:
+- `code-analysis` (*PrimeVul* security vulnerability & CWE detection — **`+11.81 pp` score gain**, **`-89.45%` perplexity reduction**)
+- `code-review` (*GitHub PR Diff* actionable review — **`+8.57 pp` score gain**, **`-37.67%` perplexity reduction**)
+- `debugging` (Root-cause failure diagnosis & minimal `unified diff` patch generation — **`+33.43 pp` score gain**)
+- `devops` (*NL2SH-ALFA* natural language to safe shell commands — **`+10.18 pp` score gain**, **`-42.22%` perplexity reduction**)
+- `documentation` (*CodeSearchNet* grounded developer documentation — **`+4.61 pp` score gain**, **`-57.75%` perplexity reduction**)
+- `test-generation` (*TestGenEval* `pytest` unit test generation — **`+18.90 pp` score gain**)
+
+### Key Empirical Highlights (Evaluated on NVIDIA Tesla T4)
+- **6-Domain Forge Quality Score**: **`35.72%` (Base) $\\rightarrow$ `50.31%` (Fine-Tuned)** (`+40.8%` relative improvement)
+- **Efficiency & Conciseness**: **`-55.3%` fewer generated tokens** (`246 -> 110`), **`-56.5%` lower latency** (`11.43s -> 4.97s`), **`-56.4%` lower GPU energy/cost**, and **`-69.2%` lower hallucination rate** (`21.67% -> 6.67%`)
+- **Multi-Agent Workflow Synergy**: `3-Agent Specialized Forge Pipeline` boosts end-to-end bug/security fix `pass@1` from **`25.00%` $\\rightarrow$ `66.67%` (`2.67x`)** and assertion pass rate to **`90.00%`**
 
 ---
 

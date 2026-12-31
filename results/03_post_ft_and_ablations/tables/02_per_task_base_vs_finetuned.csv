@@ -1,0 +1,7 @@
+Task,Base Qwen-3B Score (%),Fine-Tuned Forge Score (%),Score Delta (pp),Base Avg Out Tokens,Fine-Tuned Avg Out Tokens,Base Latency (s),Fine-Tuned Latency (s),Fine-Tuned Energy (J)
+code-analysis,44.74,56.55,+11.81,189.2,25.8,9.01,1.41,95.7
+code-review,34.8,43.37,+8.57,222.3,20.9,10.03,0.98,65.4
+debugging,19.91,53.34,+33.43,352.0,232.9,16.35,10.58,696.6
+devops,49.14,59.32,+10.18,96.3,18.0,4.32,0.78,51.9
+documentation,29.72,34.33,+4.61,192.0,13.4,8.75,0.63,41.8
+test-generation,36.04,54.94,+18.90,448.0,312.0,21.43,14.09,927.5

@@ -1,0 +1,892 @@
+{
+  "project": "Forge — Efficient SLMs for Software Engineering, Testing & DevOps",
+  "production_model": {
+    "name": "Forge-Qwen2.5-Coder-3B",
+    "base_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "peft_method": "4-bit NF4 Double-Quant QLoRA (r=16, alpha=32, Step 200 Best)",
+    "local_runtime": "Ollama (GGUF Q8_0, 3.06 GB)",
+    "forge_6_task_score_pct": 50.31,
+    "relative_improvement_over_base_pct": 40.85,
+    "output_token_reduction_pct": 55.28,
+    "latency_reduction_pct": 56.52,
+    "energy_reduction_pct": 56.42,
+    "hallucination_reduction_pct": 69.22,
+    "multi_agent_fix_pass_at_1_pct": 66.67
+  },
+  "phase1_baseline_benchmark": {
+    "manifest": {
+      "experiment_id": "phase1_baseline_slm_benchmark_v1",
+      "started_at_utc": "2026-12-30T06:49:50.075914+00:00",
+      "completed_at_utc": "2026-12-30T08:31:31.967399+00:00",
+      "seed": 20261107,
+      "hardware": {
+        "gpu_name": "Tesla T4",
+        "gpu_total_vram_mb": 14911.7,
+        "compute_capability": "7.5",
+        "nvml_power_sensor_active": true
+      },
+      "software": {
+        "python": "3.13.16",
+        "pytorch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "transformers": "5.20.2",
+        "optional_packages": {
+          "radon": true,
+          "pynvml": true,
+          "psutil": true
+        }
+      },
+      "dataset": {
+        "forge_samples": 180,
+        "executable_samples": 18,
+        "forge_sha256": "4d484eae809fef95048c944f2a3b0a3674e4860a6ad50207e053a33c5d48081b",
+        "executable_sha256": "d725e1042420887aeeb88c10668ef92aa6c0e63bffd87a691c67a608259d32f6"
+      },
+      "models": {
+        "qwen2.5-coder-3b": {
+          "slug": "qwen2.5-coder-3b",
+          "hf_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+          "display_name": "Qwen2.5-Coder-3B-Instruct",
+          "exact_parameters": 3085938688,
+          "weights_vram_mb": 5885.96,
+          "peak_vram_mb": 6397.03,
+          "attention_backend": "sdpa",
+          "load_time_s": 53.95,
+          "eval_wall_time_min": 37.81
+        },
+        "phi-3.5-mini": {
+          "slug": "phi-3.5-mini",
+          "hf_id": "microsoft/Phi-3.5-mini-instruct",
+          "display_name": "Phi-3.5-Mini-Instruct (3.8B)",
+          "exact_parameters": 3821079552,
+          "weights_vram_mb": 13183.22,
+          "peak_vram_mb": 8242.09,
+          "attention_backend": "sdpa",
+          "load_time_s": 50.56,
+          "eval_wall_time_min": 42.59
+        },
+        "deepseek-coder-1.3b": {
+          "slug": "deepseek-coder-1.3b",
+          "hf_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
+          "display_name": "DeepSeek-Coder-1.3B-Instruct",
+          "exact_parameters": 1346471936,
+          "weights_vram_mb": 9865.45,
+          "peak_vram_mb": 3058.88,
+          "attention_backend": "sdpa",
+          "load_time_s": 23.67,
+          "eval_wall_time_min": 19.14
+        }
+      },
+      "recommended_finetuning_candidate": {
+        "winner_by_composite_score": "Qwen2.5-Coder-3B-Instruct",
+        "composite_score_pct": 43.72,
+        "selected_phase2_target": "Qwen/Qwen2.5-Coder-3B-Instruct"
+      }
+    },
+    "leaderboard": [
+      {
+        "Model": "Qwen2.5-Coder-3B-Instruct",
+        "Params (B)": 3.09,
+        "Composite Score (%)": 43.72,
+        "Forge 6-Task Score (%)": 35.72,
+        "Exec pass@1 (%)": 38.89,
+        "Unit-Test Pass (%)": 63.17,
+        "Line Coverage (%)": 79.41,
+        "Vuln Detection F1 (%)": 51.85,
+        "Compile/Syntax OK (%)": 57.69,
+        "Maintainability Idx": 75.18,
+        "Safe Code Rate (%)": 100.0,
+        "Hallucination Rate (%)": 21.67,
+        "TTFT (ms)": 222.96,
+        "Latency (s)": 11.431,
+        "Throughput (tok/s)": 21.44,
+        "Peak VRAM (MB)": 6397.0,
+        "Avg In/Out Tokens": "385 / 246",
+        "Energy/Task (J)": 752.85,
+        "Cost / 1k Tasks ($)": 1.1114
+      },
+      {
+        "Model": "Phi-3.5-Mini-Instruct (3.8B)",
+        "Params (B)": 3.82,
+        "Composite Score (%)": 42.69,
+        "Forge 6-Task Score (%)": 35.98,
+        "Exec pass@1 (%)": 38.89,
+        "Unit-Test Pass (%)": 46.76,
+        "Line Coverage (%)": 57.15,
+        "Vuln Detection F1 (%)": 62.86,
+        "Compile/Syntax OK (%)": 46.15,
+        "Maintainability Idx": 83.08,
+        "Safe Code Rate (%)": 100.0,
+        "Hallucination Rate (%)": 30.56,
+        "TTFT (ms)": 292.48,
+        "Latency (s)": 12.883,
+        "Throughput (tok/s)": 20.24,
+        "Peak VRAM (MB)": 8242.1,
+        "Avg In/Out Tokens": "493 / 262",
+        "Energy/Task (J)": 850.18,
+        "Cost / 1k Tasks ($)": 1.2526
+      },
+      {
+        "Model": "DeepSeek-Coder-1.3B-Instruct",
+        "Params (B)": 1.35,
+        "Composite Score (%)": 38.49,
+        "Forge 6-Task Score (%)": 36.75,
+        "Exec pass@1 (%)": 16.67,
+        "Unit-Test Pass (%)": 43.8,
+        "Line Coverage (%)": 74.66,
+        "Vuln Detection F1 (%)": 47.06,
+        "Compile/Syntax OK (%)": 71.79,
+        "Maintainability Idx": 77.33,
+        "Safe Code Rate (%)": 100.0,
+        "Hallucination Rate (%)": 18.89,
+        "TTFT (ms)": 93.9,
+        "Latency (s)": 5.775,
+        "Throughput (tok/s)": 43.76,
+        "Peak VRAM (MB)": 3058.9,
+        "Avg In/Out Tokens": "500 / 252",
+        "Energy/Task (J)": 381.08,
+        "Cost / 1k Tasks ($)": 0.5614
+      }
+    ],
+    "per_task_matrix": [
+      {
+        "Model": "Qwen2.5-Coder-3B-Instruct",
+        "code-analysis": 44.74,
+        "code-review": 34.8,
+        "debugging": 19.91,
+        "devops": 49.14,
+        "documentation": 29.72,
+        "test-generation": 36.04
+      },
+      {
+        "Model": "Phi-3.5-Mini-Instruct (3.8B)",
+        "code-analysis": 44.76,
+        "code-review": 34.59,
+        "debugging": 16.62,
+        "devops": 48.48,
+        "documentation": 29.4,
+        "test-generation": 42.06
+      },
+      {
+        "Model": "DeepSeek-Coder-1.3B-Instruct",
+        "code-analysis": 32.23,
+        "code-review": 36.76,
+        "debugging": 27.61,
+        "devops": 41.9,
+        "documentation": 30.09,
+        "test-generation": 51.91
+      }
+    ],
+    "hardware_efficiency": [
+      {
+        "Model": "Qwen2.5-Coder-3B-Instruct",
+        "Weights VRAM (MB)": 5886.0,
+        "Peak VRAM (MB)": 6397.0,
+        "CPU RAM (MB)": 1815.2,
+        "TTFT Mean ± Std (ms)": "223.0 ± 224.2",
+        "TTFT P50 / P95 (ms)": "103.1 / 698.0",
+        "Latency Mean ± Std (s)": "11.43 ± 5.72",
+        "Latency P50 / P95 (s)": "10.10 / 21.72",
+        "Throughput (tok/s)": 21.44,
+        "Avg Input Tokens": 385.3,
+        "Avg Output Tokens": 245.7,
+        "Energy / Task (J)": 752.85,
+        "Total Energy (Wh)": 41.4067,
+        "Cost / 1k Tasks ($)": 1.1114
+      },
+      {
+        "Model": "Phi-3.5-Mini-Instruct (3.8B)",
+        "Weights VRAM (MB)": 13183.2,
+        "Peak VRAM (MB)": 8242.1,
+        "CPU RAM (MB)": 2540.5,
+        "TTFT Mean ± Std (ms)": "292.5 ± 259.7",
+        "TTFT P50 / P95 (ms)": "185.9 / 804.7",
+        "Latency Mean ± Std (s)": "12.88 ± 5.13",
+        "Latency P50 / P95 (s)": "11.20 / 21.76",
+        "Throughput (tok/s)": 20.24,
+        "Avg Input Tokens": 493.4,
+        "Avg Output Tokens": 262.0,
+        "Energy / Task (J)": 850.18,
+        "Total Energy (Wh)": 46.7599,
+        "Cost / 1k Tasks ($)": 1.2526
+      },
+      {
+        "Model": "DeepSeek-Coder-1.3B-Instruct",
+        "Weights VRAM (MB)": 9865.5,
+        "Peak VRAM (MB)": 3058.9,
+        "CPU RAM (MB)": 2549.0,
+        "TTFT Mean ± Std (ms)": "93.9 ± 91.6",
+        "TTFT P50 / P95 (ms)": "42.9 / 298.2",
+        "Latency Mean ± Std (s)": "5.77 ± 2.40",
+        "Latency P50 / P95 (s)": "5.13 / 10.29",
+        "Throughput (tok/s)": 43.76,
+        "Avg Input Tokens": 500.1,
+        "Avg Output Tokens": 252.1,
+        "Energy / Task (J)": 381.08,
+        "Total Energy (Wh)": 20.9596,
+        "Cost / 1k Tasks ($)": 0.5614
+      }
+    ]
+  },
+  "phase2_qlora_finetuning": {
+    "manifest": {
+      "experiment_id": "phase2_qwen25_coder_3b_qlora_v1",
+      "started_at_utc": "2026-12-30T19:49:35.618669+00:00",
+      "completed_at_utc": "2026-12-30T23:50:39.428175+00:00",
+      "seed": 20261107,
+      "base_model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+      "active_peft_backend": "bitsandbytes_4bit_nf4_qlora_sdpa",
+      "lora_hyperparameters": {
+        "r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj",
+          "gate_proj",
+          "up_proj",
+          "down_proj"
+        ],
+        "total_parameters": 1728606208,
+        "trainable_parameters": 29933568,
+        "trainable_pct": 1.7317
+      },
+      "training_regime": {
+        "train_samples": 14728,
+        "val_samples": 240,
+        "max_seq_length": 1536,
+        "micro_batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "effective_batch_size": 16,
+        "total_optimizer_steps": 921,
+        "best_checkpoint_step": 200,
+        "learning_rate": 0.0002,
+        "supervised_tokens_processed": 1558508
+      },
+      "validation_results": {
+        "pre_ft_loss": 1.3008,
+        "post_ft_loss": 0.9759,
+        "pre_ft_perplexity": 3.6724,
+        "post_ft_perplexity": 2.6535,
+        "perplexity_reduction_pct": 27.74,
+        "per_task_pre_ft": {
+          "code-analysis": {
+            "loss": 3.3138,
+            "perplexity": 27.4882,
+            "tokens": 2248
+          },
+          "code-review": {
+            "loss": 2.3593,
+            "perplexity": 10.5839,
+            "tokens": 1559
+          },
+          "debugging": {
+            "loss": 1.0509,
+            "perplexity": 2.8603,
+            "tokens": 13015
+          },
+          "devops": {
+            "loss": 1.7225,
+            "perplexity": 5.5983,
+            "tokens": 756
+          },
+          "documentation": {
+            "loss": 2.9458,
+            "perplexity": 19.0255,
+            "tokens": 2066
+          },
+          "test-generation": {
+            "loss": 0.9248,
+            "perplexity": 2.5213,
+            "tokens": 17656
+          }
+        },
+        "per_task_post_ft": {
+          "code-analysis": {
+            "loss": 1.0648,
+            "perplexity": 2.9001,
+            "tokens": 2248
+          },
+          "code-review": {
+            "loss": 1.8866,
+            "perplexity": 6.5966,
+            "tokens": 1559
+          },
+          "debugging": {
+            "loss": 0.8564,
+            "perplexity": 2.3547,
+            "tokens": 13015
+          },
+          "devops": {
+            "loss": 1.1739,
+            "perplexity": 3.2347,
+            "tokens": 756
+          },
+          "documentation": {
+            "loss": 2.0841,
+            "perplexity": 8.0376,
+            "tokens": 2066
+          },
+          "test-generation": {
+            "loss": 0.8341,
+            "perplexity": 2.3027,
+            "tokens": 17656
+          }
+        }
+      },
+      "hardware_telemetry": {
+        "gpu_name": "Tesla T4",
+        "peak_training_vram_mb": 14415.7,
+        "full_ft_estimated_vram_mb": 29576.4,
+        "training_wall_time_min": 216.19,
+        "total_gpu_energy_joules": 947259.02,
+        "total_gpu_energy_wh": 263.1275,
+        "estimated_cloud_cost_usd": 1.2611
+      },
+      "exports": {
+        "peft_lora_adapter_dir": "lora_adapter/",
+        "gguf_file": "forge-qwen2.5-coder-3b-q8_0.gguf",
+        "gguf_quantization": "Q8_0",
+        "gguf_size_mb": 3133.27
+      }
+    },
+    "validation_checkpoints": [
+      {
+        "step": 0,
+        "eval_loss": 1.3008,
+        "perplexity": 3.6724,
+        "is_best": "False"
+      },
+      {
+        "step": 100,
+        "eval_loss": 0.9836,
+        "perplexity": 2.674,
+        "is_best": "True"
+      },
+      {
+        "step": 200,
+        "eval_loss": 0.9759,
+        "perplexity": 2.6535,
+        "is_best": "True"
+      },
+      {
+        "step": 300,
+        "eval_loss": 0.9839,
+        "perplexity": 2.6748,
+        "is_best": "False"
+      },
+      {
+        "step": 400,
+        "eval_loss": 0.9898,
+        "perplexity": 2.6906,
+        "is_best": "False"
+      },
+      {
+        "step": 500,
+        "eval_loss": 1.0064,
+        "perplexity": 2.7357,
+        "is_best": "False"
+      },
+      {
+        "step": 600,
+        "eval_loss": 1.003,
+        "perplexity": 2.7264,
+        "is_best": "False"
+      },
+      {
+        "step": 700,
+        "eval_loss": 1.0174,
+        "perplexity": 2.7659,
+        "is_best": "False"
+      },
+      {
+        "step": 800,
+        "eval_loss": 1.0222,
+        "perplexity": 2.7793,
+        "is_best": "False"
+      },
+      {
+        "step": 900,
+        "eval_loss": 1.0279,
+        "perplexity": 2.7951,
+        "is_best": "False"
+      },
+      {
+        "step": 921,
+        "eval_loss": 1.0309,
+        "perplexity": 2.8035,
+        "is_best": "False"
+      }
+    ],
+    "per_task_perplexity": [
+      {
+        "Task": "code-analysis",
+        "Pre-FT Val Loss": 3.3138,
+        "Post-FT Val Loss": 1.0648,
+        "Pre-FT Perplexity": 27.488,
+        "Post-FT Perplexity": 2.9,
+        "Perplexity Reduction (%)": 89.45
+      },
+      {
+        "Task": "code-review",
+        "Pre-FT Val Loss": 2.3593,
+        "Post-FT Val Loss": 1.8866,
+        "Pre-FT Perplexity": 10.584,
+        "Post-FT Perplexity": 6.597,
+        "Perplexity Reduction (%)": 37.67
+      },
+      {
+        "Task": "debugging",
+        "Pre-FT Val Loss": 1.0509,
+        "Post-FT Val Loss": 0.8564,
+        "Pre-FT Perplexity": 2.86,
+        "Post-FT Perplexity": 2.355,
+        "Perplexity Reduction (%)": 17.68
+      },
+      {
+        "Task": "devops",
+        "Pre-FT Val Loss": 1.7225,
+        "Post-FT Val Loss": 1.1739,
+        "Pre-FT Perplexity": 5.598,
+        "Post-FT Perplexity": 3.235,
+        "Perplexity Reduction (%)": 42.22
+      },
+      {
+        "Task": "documentation",
+        "Pre-FT Val Loss": 2.9458,
+        "Post-FT Val Loss": 2.0841,
+        "Pre-FT Perplexity": 19.026,
+        "Post-FT Perplexity": 8.038,
+        "Perplexity Reduction (%)": 57.75
+      },
+      {
+        "Task": "test-generation",
+        "Pre-FT Val Loss": 0.9248,
+        "Post-FT Val Loss": 0.8341,
+        "Pre-FT Perplexity": 2.521,
+        "Post-FT Perplexity": 2.303,
+        "Perplexity Reduction (%)": 8.67
+      }
+    ],
+    "peft_summary": [
+      {
+        "Base Model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+        "PEFT Backend": "bitsandbytes_4bit_nf4_qlora_sdpa",
+        "LoRA Rank (r / alpha)": "16 / 32",
+        "Trainable Params": "29,933,568 (1.73%)",
+        "Train / Val Samples": "14728 / 240",
+        "Optimizer Steps": 921,
+        "Base Val Loss -> Best Val Loss": "1.3008 -> 0.9759",
+        "Base PPL -> Post-FT PPL": "3.672 -> 2.654 (-27.7%)",
+        "Peak Training VRAM (MB)": 14415.7,
+        "VRAM Savings vs Full FT (%)": 51.26,
+        "Training Time (min)": 216.19,
+        "Total GPU Energy (Wh)": 263.128,
+        "Cloud GPU Cost ($)": 1.2611
+      }
+    ]
+  },
+  "phase3_post_ft_and_ablations": {
+    "manifest": {
+      "experiment_id": "phase3_post_ft_benchmark_and_ablations_v1",
+      "started_at_utc": "2026-12-31T01:41:44.478838+00:00",
+      "completed_at_utc": "2026-12-31T02:59:24.378772+00:00",
+      "seed": 20261107,
+      "hardware": {
+        "gpu_name": "Tesla T4",
+        "total_vram_mb": 14911.7,
+        "compute_capability": "7.5"
+      },
+      "software": {
+        "python": "3.13.16",
+        "pytorch": "2.11.0+cu130",
+        "transformers": "5.20.2"
+      },
+      "finetuned_overall_summary": {
+        "Model": "Forge-Qwen2.5-Coder-3B (QLoRA Fine-Tuned)",
+        "Params (B)": 3.09,
+        "Composite Score (%)": 41.29,
+        "Forge 6-Task Score (%)": 50.31,
+        "Exec pass@1 (%)": 22.22,
+        "Unit-Test Pass (%)": 43.8,
+        "Line Coverage (%)": 58.29,
+        "Vuln Detection F1 (%)": 12.5,
+        "CWE Match (%)": 0.0,
+        "Compile/Syntax OK (%)": 79.49,
+        "Maintainability Idx": 82.12,
+        "Safe Code Rate (%)": 100.0,
+        "Hallucination Rate (%)": 6.67,
+        "TTFT (ms)": 209.85,
+        "Latency (s)": 4.97,
+        "Throughput (tok/s)": 21.24,
+        "Weights VRAM (MB)": 5886.0,
+        "Peak VRAM (MB)": 6397.0,
+        "Avg In/Out Tokens": "385 / 110",
+        "Energy/Task (J)": 328.1,
+        "Cost / 1k Tasks ($)": 0.4832
+      },
+      "systems_microbench": {
+        "sdpa_kv_on": {
+          "mean_tps": 19.59,
+          "mean_ttft_ms": 301.2,
+          "mean_latency_s": 1.507,
+          "peak_vram_mb": 6263.6
+        },
+        "sdpa_kv_off": {
+          "mean_tps": 4.42,
+          "mean_ttft_ms": 392.58,
+          "mean_latency_s": 18.252,
+          "peak_vram_mb": 6252.8
+        },
+        "eager_kv_on": {
+          "mean_tps": 20.94,
+          "mean_ttft_ms": 255.56,
+          "mean_latency_s": 1.376,
+          "peak_vram_mb": 12084.5
+        },
+        "batch_scaling": {
+          "1": {
+            "batch_size": 1,
+            "total_tokens": 469,
+            "wall_time_s": 23.559,
+            "system_throughput_tok_s": 19.91,
+            "peak_vram_mb": 6129.6
+          },
+          "4": {
+            "batch_size": 4,
+            "total_tokens": 469,
+            "wall_time_s": 12.945,
+            "system_throughput_tok_s": 36.23,
+            "peak_vram_mb": 6367.2
+          },
+          "8": {
+            "batch_size": 8,
+            "total_tokens": 469,
+            "wall_time_s": 13.814,
+            "system_throughput_tok_s": 33.95,
+            "peak_vram_mb": 6839.4
+          }
+        }
+      }
+    },
+    "base_vs_finetuned_leaderboard": [
+      {
+        "Model": "Forge-Qwen2.5-Coder-3B (QLoRA Fine-Tuned)",
+        "Params (B)": 3.09,
+        "Composite Score (%)": 41.29,
+        "Forge 6-Task Score (%)": 50.31,
+        "Exec pass@1 (%)": 22.22,
+        "Unit-Test Pass (%)": 43.8,
+        "Line Coverage (%)": 58.29,
+        "Vuln Detection F1 (%)": 12.5,
+        "Compile/Syntax OK (%)": 79.49,
+        "Maintainability Idx": 82.12,
+        "Safe Code Rate (%)": 100.0,
+        "Hallucination Rate (%)": 6.67,
+        "TTFT (ms)": 209.85,
+        "Latency (s)": 4.97,
+        "Throughput (tok/s)": 21.24,
+        "Peak VRAM (MB)": 6397.0,
+        "Avg In/Out Tokens": "385 / 110",
+        "Energy/Task (J)": 328.1,
+        "Cost / 1k Tasks ($)": 0.4832
+      },
+      {
+        "Model": "Qwen2.5-Coder-3B-Instruct",
+        "Params (B)": 3.09,
+        "Composite Score (%)": 43.72,
+        "Forge 6-Task Score (%)": 35.72,
+        "Exec pass@1 (%)": 38.89,
+        "Unit-Test Pass (%)": 63.17,
+        "Line Coverage (%)": 79.41,
+        "Vuln Detection F1 (%)": 51.85,
+        "Compile/Syntax OK (%)": 57.69,
+        "Maintainability Idx": 75.18,
+        "Safe Code Rate (%)": 100.0,
+        "Hallucination Rate (%)": 21.67,
+        "TTFT (ms)": 222.96,
+        "Latency (s)": 11.431,
+        "Throughput (tok/s)": 21.44,
+        "Peak VRAM (MB)": 6397.0,
+        "Avg In/Out Tokens": "385 / 246",
+        "Energy/Task (J)": 752.85,
+        "Cost / 1k Tasks ($)": 1.1114
+      },
+      {
+        "Model": "Phi-3.5-Mini-Instruct (3.8B)",
+        "Params (B)": 3.82,
+        "Composite Score (%)": 42.69,
+        "Forge 6-Task Score (%)": 35.98,
+        "Exec pass@1 (%)": 38.89,
+        "Unit-Test Pass (%)": 46.76,
+        "Line Coverage (%)": 57.15,
+        "Vuln Detection F1 (%)": 62.86,
+        "Compile/Syntax OK (%)": 46.15,
+        "Maintainability Idx": 83.08,
+        "Safe Code Rate (%)": 100.0,
+        "Hallucination Rate (%)": 30.56,
+        "TTFT (ms)": 292.48,
+        "Latency (s)": 12.883,
+        "Throughput (tok/s)": 20.24,
+        "Peak VRAM (MB)": 8242.1,
+        "Avg In/Out Tokens": "493 / 262",
+        "Energy/Task (J)": 850.18,
+        "Cost / 1k Tasks ($)": 1.2526
+      },
+      {
+        "Model": "DeepSeek-Coder-1.3B-Instruct",
+        "Params (B)": 1.35,
+        "Composite Score (%)": 38.49,
+        "Forge 6-Task Score (%)": 36.75,
+        "Exec pass@1 (%)": 16.67,
+        "Unit-Test Pass (%)": 43.8,
+        "Line Coverage (%)": 74.66,
+        "Vuln Detection F1 (%)": 47.06,
+        "Compile/Syntax OK (%)": 71.79,
+        "Maintainability Idx": 77.33,
+        "Safe Code Rate (%)": 100.0,
+        "Hallucination Rate (%)": 18.89,
+        "TTFT (ms)": 93.9,
+        "Latency (s)": 5.775,
+        "Throughput (tok/s)": 43.76,
+        "Peak VRAM (MB)": 3058.9,
+        "Avg In/Out Tokens": "500 / 252",
+        "Energy/Task (J)": 381.08,
+        "Cost / 1k Tasks ($)": 0.5614
+      }
+    ],
+    "per_task_base_vs_finetuned": [
+      {
+        "Task": "code-analysis",
+        "Base Qwen-3B Score (%)": 44.74,
+        "Fine-Tuned Forge Score (%)": 56.55,
+        "Score Delta (pp)": 11.81,
+        "Base Avg Out Tokens": 189.2,
+        "Fine-Tuned Avg Out Tokens": 25.8,
+        "Base Latency (s)": 9.01,
+        "Fine-Tuned Latency (s)": 1.41,
+        "Fine-Tuned Energy (J)": 95.7
+      },
+      {
+        "Task": "code-review",
+        "Base Qwen-3B Score (%)": 34.8,
+        "Fine-Tuned Forge Score (%)": 43.37,
+        "Score Delta (pp)": 8.57,
+        "Base Avg Out Tokens": 222.3,
+        "Fine-Tuned Avg Out Tokens": 20.9,
+        "Base Latency (s)": 10.03,
+        "Fine-Tuned Latency (s)": 0.98,
+        "Fine-Tuned Energy (J)": 65.4
+      },
+      {
+        "Task": "debugging",
+        "Base Qwen-3B Score (%)": 19.91,
+        "Fine-Tuned Forge Score (%)": 53.34,
+        "Score Delta (pp)": 33.43,
+        "Base Avg Out Tokens": 352.0,
+        "Fine-Tuned Avg Out Tokens": 232.9,
+        "Base Latency (s)": 16.35,
+        "Fine-Tuned Latency (s)": 10.58,
+        "Fine-Tuned Energy (J)": 696.6
+      },
+      {
+        "Task": "devops",
+        "Base Qwen-3B Score (%)": 49.14,
+        "Fine-Tuned Forge Score (%)": 59.32,
+        "Score Delta (pp)": 10.18,
+        "Base Avg Out Tokens": 96.3,
+        "Fine-Tuned Avg Out Tokens": 18.0,
+        "Base Latency (s)": 4.32,
+        "Fine-Tuned Latency (s)": 0.78,
+        "Fine-Tuned Energy (J)": 51.9
+      },
+      {
+        "Task": "documentation",
+        "Base Qwen-3B Score (%)": 29.72,
+        "Fine-Tuned Forge Score (%)": 34.33,
+        "Score Delta (pp)": 4.61,
+        "Base Avg Out Tokens": 192.0,
+        "Fine-Tuned Avg Out Tokens": 13.4,
+        "Base Latency (s)": 8.75,
+        "Fine-Tuned Latency (s)": 0.63,
+        "Fine-Tuned Energy (J)": 41.8
+      },
+      {
+        "Task": "test-generation",
+        "Base Qwen-3B Score (%)": 36.04,
+        "Fine-Tuned Forge Score (%)": 54.94,
+        "Score Delta (pp)": 18.9,
+        "Base Avg Out Tokens": 448.0,
+        "Fine-Tuned Avg Out Tokens": 312.0,
+        "Base Latency (s)": 21.43,
+        "Fine-Tuned Latency (s)": 14.09,
+        "Fine-Tuned Energy (J)": 927.5
+      }
+    ],
+    "ablation_quantization": [
+      {
+        "Precision": "FP16",
+        "Backend": "FP16 (sdpa)",
+        "Weights VRAM (MB)": 5886.0,
+        "Peak VRAM (MB)": 6263.6,
+        "VRAM Savings (%)": 0.0,
+        "Composite Score (%)": 44.36,
+        "Forge 6-Task (%)": 50.89,
+        "Exec pass@1 (%)": 22.22,
+        "Vuln F1 (%)": 33.33,
+        "TTFT (ms)": 170.54,
+        "Latency (s)": 5.552,
+        "Throughput (tok/s)": 21.59,
+        "Energy/Task (J)": 366.82
+      },
+      {
+        "Precision": "INT8",
+        "Backend": "BitsAndBytes FP4 (INT8-fallback)",
+        "Weights VRAM (MB)": 13863.6,
+        "Peak VRAM (MB)": 14232.1,
+        "VRAM Savings (%)": -135.54,
+        "Composite Score (%)": 18.17,
+        "Forge 6-Task (%)": 23.37,
+        "Exec pass@1 (%)": 11.11,
+        "Vuln F1 (%)": 0.0,
+        "TTFT (ms)": 223.49,
+        "Latency (s)": 4.276,
+        "Throughput (tok/s)": 11.97,
+        "Energy/Task (J)": 265.95
+      },
+      {
+        "Precision": "INT4",
+        "Backend": "BitsAndBytes INT4 NF4 Double-Quant (sdpa)",
+        "Weights VRAM (MB)": 13740.6,
+        "Peak VRAM (MB)": 14109.1,
+        "VRAM Savings (%)": -133.45,
+        "Composite Score (%)": 45.31,
+        "Forge 6-Task (%)": 48.94,
+        "Exec pass@1 (%)": 22.22,
+        "Vuln F1 (%)": 44.44,
+        "TTFT (ms)": 221.45,
+        "Latency (s)": 8.191,
+        "Throughput (tok/s)": 15.3,
+        "Energy/Task (J)": 494.15
+      }
+    ],
+    "ablation_prompt_optimization": [
+      {
+        "Prompting Strategy": "Standard Verbose Prompt",
+        "Forge 6-Task Score (%)": 48.94,
+        "Avg Input Tokens": 396.1,
+        "Avg Output Tokens": 136.1,
+        "Avg Total Tokens": 532.2,
+        "Total Token Savings (%)": -0.0,
+        "Mean Latency (s)": 8.469,
+        "Energy/Task (J)": 541.26,
+        "Cost / 1k Tasks ($)": 0.8233
+      },
+      {
+        "Prompting Strategy": "Forge Domain-Aligned Prompt",
+        "Forge 6-Task Score (%)": 48.94,
+        "Avg Input Tokens": 378.2,
+        "Avg Output Tokens": 119.4,
+        "Avg Total Tokens": 497.6,
+        "Total Token Savings (%)": 6.5,
+        "Mean Latency (s)": 7.596,
+        "Energy/Task (J)": 474.04,
+        "Cost / 1k Tasks ($)": 0.7385
+      },
+      {
+        "Prompting Strategy": "Token-Optimized Compact Prompt",
+        "Forge 6-Task Score (%)": 48.84,
+        "Avg Input Tokens": 375.1,
+        "Avg Output Tokens": 83.4,
+        "Avg Total Tokens": 458.5,
+        "Total Token Savings (%)": 13.85,
+        "Mean Latency (s)": 5.269,
+        "Energy/Task (J)": 332.54,
+        "Cost / 1k Tasks ($)": 0.5123
+      }
+    ],
+    "ablation_context_compression": [
+      {
+        "Context Regime": "Full Unpruned Context",
+        "Avg Input Tokens": 378.2,
+        "Input Token Reduction (%)": 0.0,
+        "Mean TTFT (ms)": 250.23,
+        "TTFT Speedup (%)": 0.0,
+        "Mean Latency (s)": 7.596,
+        "Forge 6-Task Score (%)": 48.94
+      },
+      {
+        "Context Regime": "Reduced Context (Header/Comment/Window Pruned)",
+        "Avg Input Tokens": 316.8,
+        "Input Token Reduction (%)": 16.24,
+        "Mean TTFT (ms)": 213.96,
+        "TTFT Speedup (%)": 14.49,
+        "Mean Latency (s)": 7.245,
+        "Forge 6-Task Score (%)": 50.03
+      }
+    ],
+    "ablation_systems_kv_batching": [
+      {
+        "Configuration": "FP16 + SDPA + KV Cache OFF (Batch=1)",
+        "Throughput (tok/s)": 4.42,
+        "Mean TTFT (ms)": 392.58,
+        "Mean Latency (s)": 18.252,
+        "Peak VRAM (MB)": 6252.8
+      },
+      {
+        "Configuration": "FP16 + Eager Attention + KV Cache ON (Batch=1)",
+        "Throughput (tok/s)": 20.94,
+        "Mean TTFT (ms)": 255.56,
+        "Mean Latency (s)": 1.376,
+        "Peak VRAM (MB)": 12084.5
+      },
+      {
+        "Configuration": "FP16 + SDPA + KV Cache ON (Batch=1)",
+        "Throughput (tok/s)": 19.59,
+        "Mean TTFT (ms)": 301.2,
+        "Mean Latency (s)": 1.507,
+        "Peak VRAM (MB)": 6263.6
+      },
+      {
+        "Configuration": "FP16 + SDPA + KV Cache ON (Batch=4)",
+        "Throughput (tok/s)": 36.23,
+        "Mean TTFT (ms)": "-",
+        "Mean Latency (s)": 0.809,
+        "Peak VRAM (MB)": 6367.2
+      },
+      {
+        "Configuration": "FP16 + SDPA + KV Cache ON (Batch=8)",
+        "Throughput (tok/s)": 33.95,
+        "Mean TTFT (ms)": "-",
+        "Mean Latency (s)": 0.863,
+        "Peak VRAM (MB)": 6839.4
+      }
+    ],
+    "ablation_single_vs_multi_agent": [
+      {
+        "Agent Architecture": "Single-Agent Monolithic Call",
+        "Composite Workflow Score (%)": 14.17,
+        "Bug/Security Fix pass@1 (%)": 25.0,
+        "Assertion Pass Rate (%)": 46.53,
+        "Generated Unit-Tests Pass (%)": 0.0,
+        "Test Line Coverage (%)": 8.33,
+        "Total In/Out Tokens": "182 / 220",
+        "End-to-End Latency (s)": 13.56,
+        "Energy / Scenario (J)": 754.5
+      },
+      {
+        "Agent Architecture": "3-Agent Specialized Forge Workflow (Analyzer -> Debugger -> TestGen)",
+        "Composite Workflow Score (%)": 34.44,
+        "Bug/Security Fix pass@1 (%)": 66.67,
+        "Assertion Pass Rate (%)": 90.0,
+        "Generated Unit-Tests Pass (%)": 0.0,
+        "Test Line Coverage (%)": 5.56,
+        "Total In/Out Tokens": "601 / 372",
+        "End-to-End Latency (s)": 23.03,
+        "Energy / Scenario (J)": 1310.0
+      }
+    ]
+  }
+}

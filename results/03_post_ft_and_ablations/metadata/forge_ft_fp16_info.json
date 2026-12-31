@@ -1,0 +1,48 @@
+{
+  "weights_vram_mb": 5885.96,
+  "peak_vram_mb": 6397.03,
+  "wall_time_min": 19.79,
+  "systems_microbench": {
+    "sdpa_kv_on": {
+      "mean_tps": 19.59,
+      "mean_ttft_ms": 301.2,
+      "mean_latency_s": 1.507,
+      "peak_vram_mb": 6263.6
+    },
+    "sdpa_kv_off": {
+      "mean_tps": 4.42,
+      "mean_ttft_ms": 392.58,
+      "mean_latency_s": 18.252,
+      "peak_vram_mb": 6252.8
+    },
+    "eager_kv_on": {
+      "mean_tps": 20.94,
+      "mean_ttft_ms": 255.56,
+      "mean_latency_s": 1.376,
+      "peak_vram_mb": 12084.5
+    },
+    "batch_scaling": {
+      "1": {
+        "batch_size": 1,
+        "total_tokens": 469,
+        "wall_time_s": 23.559,
+        "system_throughput_tok_s": 19.91,
+        "peak_vram_mb": 6129.6
+      },
+      "4": {
+        "batch_size": 4,
+        "total_tokens": 469,
+        "wall_time_s": 12.945,
+        "system_throughput_tok_s": 36.23,
+        "peak_vram_mb": 6367.2
+      },
+      "8": {
+        "batch_size": 8,
+        "total_tokens": 469,
+        "wall_time_s": 13.814,
+        "system_throughput_tok_s": 33.95,
+        "peak_vram_mb": 6839.4
+      }
+    }
+  }
+}

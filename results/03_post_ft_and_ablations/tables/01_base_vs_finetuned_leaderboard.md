@@ -1,0 +1,6 @@
+| Model | Params (B) | Composite Score (%) | Forge 6-Task Score (%) | Exec pass@1 (%) | Unit-Test Pass (%) | Line Coverage (%) | Vuln Detection F1 (%) | Compile/Syntax OK (%) | Maintainability Idx | Safe Code Rate (%) | Hallucination Rate (%) | TTFT (ms) | Latency (s) | Throughput (tok/s) | Peak VRAM (MB) | Avg In/Out Tokens | Energy/Task (J) | Cost / 1k Tasks ($) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Forge-Qwen2.5-Coder-3B (QLoRA Fine-Tuned) | 3.09 | 41.29 | 50.31 | 22.22 | 43.80 | 58.29 | 12.50 | 79.49 | 82.12 | 100.00 | 6.67 | 209.85 | 4.97 | 21.24 | 6397.00 | 385 / 110 | 328.10 | 0.48 |
+| Qwen2.5-Coder-3B-Instruct | 3.09 | 43.72 | 35.72 | 38.89 | 63.17 | 79.41 | 51.85 | 57.69 | 75.18 | 100.00 | 21.67 | 222.96 | 11.43 | 21.44 | 6397.00 | 385 / 246 | 752.85 | 1.11 |
+| Phi-3.5-Mini-Instruct (3.8B) | 3.82 | 42.69 | 35.98 | 38.89 | 46.76 | 57.15 | 62.86 | 46.15 | 83.08 | 100.00 | 30.56 | 292.48 | 12.88 | 20.24 | 8242.10 | 493 / 262 | 850.18 | 1.25 |
+| DeepSeek-Coder-1.3B-Instruct | 1.35 | 38.49 | 36.75 | 16.67 | 43.80 | 74.66 | 47.06 | 71.79 | 77.33 | 100.00 | 18.89 | 93.90 | 5.78 | 43.76 | 3058.90 | 500 / 252 | 381.08 | 0.56 |
