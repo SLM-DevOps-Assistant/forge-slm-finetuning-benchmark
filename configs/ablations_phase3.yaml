@@ -1,0 +1,48 @@
+# =============================================================================
+# Phase 3: Post-Fine-Tuning Evaluation, Quantization & Ablation Studies Config
+# Covers Section 2.3 & Section 4 of 'LLM Software Engineering 2026 LSI.pdf'
+# =============================================================================
+
+experiment:
+  id: "phase3_post_ft_benchmark_and_ablations_v1"
+  title: "Post-Fine-Tuning Evaluation & 5-Axis Ablation Study of Forge Qwen2.5-Coder-3B"
+  seed: 20261107
+  base_model: "Qwen/Qwen2.5-Coder-3B-Instruct"
+  lora_adapter_source: "results/02_qlora_finetuning/lora_adapter (Step 200 Best Checkpoint)"
+  target_hardware: "Kaggle NVIDIA Tesla T4 (15 GB VRAM, Turing sm_75)"
+
+studies:
+  study1_base_vs_finetuned:
+    description: "Full 198-task evaluation (180 Forge + 18 Executable) comparing Base SLMs vs Fine-Tuned Forge FP16"
+    forge_samples: 180
+    executable_samples: 18
+
+  study2_quantization_ablation:
+    description: "Post-training quantization trade-offs: FP16 vs INT8 vs INT4 (NF4 double-quant)"
+    precisions: ["FP16", "INT8", "INT4"]
+    stratified_forge_subset: 60     # 10 per task across all 6 Forge domains
+    executable_subset: 18           # All 18 sandboxed Python execution tasks
+
+  study3_prompt_optimization:
+    description: "Token & latency optimization via prompt engineering"
+    variants:
+      - "standard_verbose"
+      - "forge_domain_aligned"
+      - "token_optimized_compact"
+    stratified_forge_subset: 60
+
+  study4_context_compression:
+    description: "AST, comment, header & diff-hunk context pruning (Full vs Reduced Context)"
+    variants:
+      - "full_context"
+      - "reduced_context"
+    stratified_forge_subset: 60
+
+  study5_systems_and_agentic_workflow:
+    systems_microbench:
+      kv_cache: [true, false]
+      attention_backends: ["sdpa", "eager"]
+      batch_sizes: [1, 4, 8]
+    agentic_workflow:
+      description: "Single-Agent Monolithic vs 3-Agent Specialized Workflow (Analyzer -> Debugger -> TestGen)"
+      composite_tasks: 12

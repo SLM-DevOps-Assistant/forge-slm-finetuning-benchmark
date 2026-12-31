@@ -18,7 +18,7 @@ This repository implements the experimental and model-engineering backbone for *
 | :--- | :---: | :--- | :--- |
 | **Phase 1 — First SLM Benchmark** | **Completed** | Kaggle `Tesla T4` (`FP16`, `SDPA`) | **Winner: `Qwen2.5-Coder-3B-Instruct` (`43.72%` Composite, `63.17%` Unit-Test Pass, `79.41%` Coverage, `6.40 GB` Peak VRAM)** vs `Phi-3.5-Mini` (`42.69%`) & `DeepSeek-Coder-1.3B` (`38.49%`). Artifacts: [`results/01_first_benchmark/`](results/01_first_benchmark/REPORT_FIRST_BENCHMARK.md). |
 | **Phase 2 — QLoRA Fine-Tuning** | **Completed** | Kaggle `Tesla T4` (`4-bit NF4 QLoRA`, `r=16`) | Trained on `14,728` balanced `train-v3` samples (`29.9M` trainable params = `1.73%`, `51.3%` VRAM savings). **Overall Perplexity `-27.7%`** (`3.672 -> 2.654`); **`code-analysis` `-89.5%`**, **`documentation` `-57.8%`**, **`devops` `-42.2%`**, **`code-review` `-37.7%`**. Artifacts: [`results/02_qlora_finetuning/`](results/02_qlora_finetuning/REPORT_PHASE2_FINETUNING.md). |
-| **Phase 3 — Post-FT & Ablations** | **Next** | Kaggle `Tesla T4` | Head-to-head `Base vs Fine-Tuned` on the 198 Phase 1 tasks + `FP16 vs INT8 vs INT4` + `Standard vs Optimized Prompt` + `Full vs Reduced Context`. |
+| **Phase 3 — Post-FT & Ablations** | **Ready** | Kaggle `GPU T4 x2` | Head-to-head `Base vs Fine-Tuned` (`198` tasks) + `FP16 vs INT8 vs INT4` + `Standard vs Optimized Prompt` + `Full vs Reduced Context` + `KV Cache/SDPA/Batching` + `Single vs Multi-Agent` via [`notebooks/03_post_ft_ablations_and_quantization.ipynb`](notebooks/03_post_ft_ablations_and_quantization.ipynb). |
 | **Phase 4 — Ollama & HF Hub** | **Ready** | Local **Ollama** (`Q8_0` GGUF, `3.06 GB`) | Standalone `forge-qwen2.5-coder-3b-q8_0.gguf` + [`deployment/Modelfile`](deployment/Modelfile), [`scripts/smoke_test_ollama.py`](scripts/smoke_test_ollama.py), and [`scripts/publish_to_huggingface.py`](scripts/publish_to_huggingface.py). |
 
 ---
@@ -63,27 +63,42 @@ This repository implements the experimental and model-engineering backbone for *
 │   └── OLLAMA_DEPLOYMENT.md                # Local smoke test, HF Hub publishing & LangGraph integration
 ├── notebooks/
 │   ├── 01_first_slm_benchmark.ipynb        # Phase 1 Kaggle T4 Zero-Shot Benchmark notebook
-│   └── 02_qlora_finetuning_qwen3b.ipynb    # Phase 2 Kaggle T4 4-bit NF4 QLoRA + GGUF export notebook
+│   ├── 02_qlora_finetuning_qwen3b.ipynb    # Phase 2 Kaggle T4 4-bit NF4 QLoRA + GGUF export notebook
+│   └── 03_post_ft_ablations_and_quantization.ipynb # Phase 3 Post-FT Benchmark & 5-Axis Ablation notebook
 ├── results/
 │   ├── 01_first_benchmark/                 # Phase 1 tables, 300-DPI figures, predictions & report
-│   └── 02_qlora_finetuning/                # Phase 2 loss/perplexity tables, figures, adapter config & report
+│   ├── 02_qlora_finetuning/                # Phase 2 loss/perplexity tables, figures, adapter config & report
+│   └── 03_post_ft_and_ablations/           # Phase 3 Post-FT leaderboard & 5 ablation study artifacts
 ├── scripts/
 │   ├── build_benchmark_dataset.py          # Phase 1 deterministic benchmark builder
 │   ├── build_finetuning_dataset.py         # Phase 2 balanced train-v3 builder (0% leakage verified)
+│   ├── build_phase3_bundle.py              # Phase 3 self-contained Kaggle bundle packager
 │   ├── smoke_test_ollama.py                # 6-agent local Ollama verification script
 │   ├── publish_to_huggingface.py           # Automated LoRA + GGUF + Model Card uploader to HF Hub
 │   └── validate_notebook.py                # AST & nbformat v4 validator for Kaggle notebooks
 ├── src/
-│   └── benchmark/
-│       └── evaluators.py                   # Modular evaluation metrics suite (quality, security, AST, ROUGE)
+│   ├── benchmark/
+│   │   └── evaluators.py                   # Modular evaluation metrics suite (quality, security, AST, ROUGE)
+│   └── optimization/
+│       └── token_optimizer.py              # Prompt optimization & source-code context compression engine
 └── tests/
     ├── test_benchmark_pipeline.py          # Phase 1 unit & simulation tests
-    └── test_finetuning_pipeline.py         # Phase 2 data balance, zero-leakage & notebook AST tests
+    ├── test_finetuning_pipeline.py         # Phase 2 data balance, zero-leakage & notebook AST tests
+    └── test_phase3_ablations_pipeline.py   # Phase 3 optimizer, bundle & 7-table simulation tests
 ```
 
 ---
 
-## 4. Local Ollama Verification & Hugging Face Hub Publishing
+## 4. Running Phase 3 (Post-Fine-Tuning Benchmark & 5-Axis Ablation Study on Kaggle)
+
+1. **Kaggle Datasets**: Create a private Dataset named **`se-slm-phase3-bundle`** by uploading **`data/kaggle_upload/se_slm_phase3_eval_bundle.zip`** (`~108 MB`, self-contained bundle with `se_benchmark_v1.jsonl`, `se_executable_eval_v1.jsonl`, `se_composite_agentic_eval_v1.jsonl`, Phase 1 baseline tables, and Phase 2 Step-200 `lora_adapter/`).
+2. **Kaggle Notebooks**: Import **`notebooks/03_post_ft_ablations_and_quantization.ipynb`**, set **Accelerator = `GPU T4 x2`**, **Internet = `ON`**, and attach **`se-slm-phase3-bundle`** in **Input**.
+3. **Background Execution (Wi-Fi Safe!)**: Click **`Save Version` $\rightarrow$ `Save & Run All (Commit)`** (~50–65 minutes).
+4. **Extract Outputs**: Download **`phase3_post_ft_and_ablations.zip`** from Kaggle Output and extract into **`results/03_post_ft_and_ablations/`**.
+
+---
+
+## 5. Local Ollama Verification & Hugging Face Hub Publishing
 
 > Note: Large binary weights (`deployment/*.gguf` [3.06 GB] and `lora_adapter/*.safetensors` [114 MB]) are intentionally excluded from Git via [`.gitignore`](.gitignore) and distributed via **Hugging Face Hub**.
 

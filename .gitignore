@@ -25,6 +25,7 @@ unsloth_compiled_cache/
 # (Regenerated deterministically in <1s via scripts/build_finetuning_dataset.py)
 data/kaggle_upload/*train*.zip
 data/kaggle_upload/*finetuning*.zip
+data/kaggle_upload/*phase3*.zip
 data/finetuning/se_train_v3_balanced.jsonl
 
 # --- Python / Bytecode / Virtual Environments ---
