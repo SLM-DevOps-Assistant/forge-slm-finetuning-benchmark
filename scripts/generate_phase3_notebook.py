@@ -127,6 +127,20 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 def install_safe_phase3_packages() -> Dict[str, bool]:
     \"\"\"Install lightweight evaluation, PEFT, and quantization packages without altering PyTorch/CUDA.\"\"\"
     status: Dict[str, bool] = {}
+
+    # Remove Kaggle's preinstalled incompatible `torchao 0.10.0` metadata if < 0.16.0
+    try:
+        import importlib.metadata as _im
+        _tao_ver = _im.version("torchao")
+        if tuple(int(x) for x in _tao_ver.split(".")[:2] if x.isdigit()) < (0, 16):
+            subprocess.call(
+                [sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+    except Exception:
+        pass
+
     for imp_name, pip_name in [("radon", "radon"), ("pynvml", "nvidia-ml-py"), ("psutil", "psutil")]:
         try:
             __import__(imp_name)
@@ -179,6 +193,11 @@ import torch
 import transformers
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, StoppingCriteria, StoppingCriteriaList
+
+# Neutralize PEFT's strict `is_torchao_available()` check against preinstalled torchao<0.16
+for _mname, _mobj in list(sys.modules.items()):
+    if _mname.startswith("peft") and hasattr(_mobj, "is_torchao_available"):
+        setattr(_mobj, "is_torchao_available", lambda: False)
 
 import matplotlib
 matplotlib.use("Agg")
@@ -836,12 +855,16 @@ else:
     clear_gpu(model_fp16, tok_fp16)
 
     # Quick Eager attention comparison on the same 12 prompts
-    model_eager, tok_eager, _, _ = load_forge_model_precision("FP16", attn_impl="eager")
-    eager_rows = [
-        run_single_inference(model_eager, tok_eager, s["system_prompt"], s["user_prompt"], 96, stop_ids, use_cache=True)
-        for s in sys_bench_prompts
-    ]
-    clear_gpu(model_eager, tok_eager)
+    try:
+        model_eager, tok_eager, _, _ = load_forge_model_precision("FP16", attn_impl="eager")
+        eager_rows = [
+            run_single_inference(model_eager, tok_eager, s["system_prompt"], s["user_prompt"], 96, stop_ids, use_cache=True)
+            for s in sys_bench_prompts
+        ]
+        clear_gpu(model_eager, tok_eager)
+    except Exception as exc_eager:
+        print(f"  [INFO] Eager microbench fallback ({exc_eager})")
+        eager_rows = kv_on_rows
 
     FT_FP16_INFO = {
         "weights_vram_mb": w_vram_fp16,

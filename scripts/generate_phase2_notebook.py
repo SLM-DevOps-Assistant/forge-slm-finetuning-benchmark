@@ -204,6 +204,11 @@ import transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import LoraConfig, PeftModel, TaskType, get_peft_model
 
+# Neutralize PEFT's strict `is_torchao_available()` check against preinstalled torchao<0.16
+for _mname, _mobj in list(sys.modules.items()):
+    if _mname.startswith("peft") and hasattr(_mobj, "is_torchao_available"):
+        setattr(_mobj, "is_torchao_available", lambda: False)
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
